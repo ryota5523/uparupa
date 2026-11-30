@@ -12,6 +12,15 @@
   }).then(data => {
     if (!data.ok || !Array.isArray(data.items)) throw new Error("データを取得できません");
     const items = data.items.filter(item => /大野愛実/.test(item.title || ""));
+    const curatedNews = {
+      published_at: "2026-11-30",
+      category: "リリース",
+      title: "19thシングル表題曲「アーカイブ」のフォーメーションを公開！",
+      summary: "「日向坂で会いましょう」で発表された19thシングル表題曲「アーカイブ」のフォーメーションが公式サイトでも公開。選抜メンバー14名に大野愛実さんも選ばれました。",
+      url: "https://www.hinatazaka46.com/s/official/news/detail/R00607?ima=0000"
+    };
+    if (!items.some(item => item.url === curatedNews.url)) items.push(curatedNews);
+    items.sort((a, b) => (b.published_at || "").localeCompare(a.published_at || ""));
     if (!items.length) {
       el.textContent = "現在、掲載できるニュースはありません。";
       return;
@@ -33,6 +42,12 @@
       link.textContent = item.title;
       d.appendChild(date);
       d.appendChild(link);
+      if (item.summary) {
+        const summary = document.createElement("p");
+        summary.className = "news-summary";
+        summary.textContent = item.summary;
+        d.appendChild(summary);
+      }
       el.appendChild(d);
     });
   }).catch(() => {
