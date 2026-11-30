@@ -462,3 +462,9 @@ nav a.on i,nav a[aria-current="page"] i{
   color:#fff;
   font-variation-settings:"FILL" 1;
 }
+
+/* Global press feedback */
+button,.button,.btn,[role="button"],.app-icon,.tile,nav a{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; transform-origin:center; transition:transform .12s ease,filter .12s ease; }
+button:active,.button:active,.btn:active,[role="button"]:active,.app-icon:active,.tile:active,nav a:active{ transform:scale(.96); filter:brightness(.94); }
+button:disabled,button:disabled:active{transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){button,.button,.btn,[role="button"],.app-icon,.tile,nav a{transition:none}}
