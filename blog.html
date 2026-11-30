@@ -66,7 +66,7 @@
 .blog-card .card-copy{min-width:0}
 .blog-card .card-date{font-size:.7rem;color:var(--blog-muted);letter-spacing:.04em}
 .blog-card .card-title{display:-webkit-box;margin-top:3px;overflow:hidden;color:var(--blog-ink);font-size:.92rem;font-weight:800;line-height:1.55;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.blog-card .arrow{color:var(--blog-red);font-size:1.15rem}.blog-card .favorite-toggle{border:0;background:#fff0f2;color:#c91532;border-radius:50%;width:34px;height:34px;font-size:19px;cursor:pointer;display:grid;place-items:center}.blog-card .favorite-toggle.active{background:#c91532;color:#fff}.saved-empty{padding:18px;border:1px dashed #e9cbd1;border-radius:16px;color:var(--blog-muted);text-align:center}
+.blog-card .arrow{color:var(--blog-red);font-size:1.15rem}.blog-card .favorite-toggle{border:0;background:#fff0f2;color:#c91532;border-radius:50%;width:34px;height:34px;font-size:19px;cursor:pointer;display:grid;place-items:center}.blog-card .favorite-toggle.active{background:#c91532;color:#fff}.blog-card .favorite-toggle{position:relative;z-index:2;transition:background .18s ease,color .18s ease,transform .16s ease,box-shadow .18s ease}.blog-card .favorite-toggle:active{transform:scale(.82)!important;filter:none!important}.blog-card .favorite-toggle.active{box-shadow:0 3px 10px rgba(201,21,50,.22)}.blog-card .favorite-toggle.heart-pop{animation:blog-heart-pop .42s cubic-bezier(.2,1.5,.5,1) both}@keyframes blog-heart-pop{0%{transform:scale(.65)}42%{transform:scale(1.32)}68%{transform:scale(.9)}100%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){.blog-card .favorite-toggle,.blog-card .favorite-toggle.heart-pop{animation:none;transition:none}}.saved-empty{padding:18px;border:1px dashed #e9cbd1;border-radius:16px;color:var(--blog-muted);text-align:center}
 .blog-empty{padding:22px 16px;border:1px dashed #e9cbd1;border-radius:16px;background:#fff9fa;color:var(--blog-muted);text-align:center;font-size:.88rem}
 .blog-footnote{margin:16px 2px 0;color:var(--blog-muted);font-size:.76rem;line-height:1.8}
 .blog-loading{padding:22px;text-align:center;color:var(--blog-muted)}
@@ -501,7 +501,7 @@
       const date=document.createElement("span");date.className="card-date";date.textContent=d.full;
       copy.append(title,excerpt,date);
       addAllPhotosButton(copy,p);
-      const favorite=document.createElement("button");favorite.type="button";favorite.className="favorite-toggle"+(isFavorite(p.url)?" active":"");favorite.textContent=isFavorite(p.url)?"♥":"♡";favorite.setAttribute("aria-label","お気に入り");favorite.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();toggleFavorite(p);renderList();});
+      const favorite=document.createElement("button");favorite.type="button";favorite.dataset.url=p.url;favorite.className="favorite-toggle"+(isFavorite(p.url)?" active":"");favorite.textContent=isFavorite(p.url)?"♥":"♡";favorite.setAttribute("aria-label","お気に入り");favorite.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();toggleFavorite(p);renderList();list.querySelectorAll(".favorite-toggle").forEach(button=>{if(button.dataset.url===p.url){button.classList.remove("heart-pop");void button.offsetWidth;button.classList.add("heart-pop");}});});
       day.appendChild(favorite);a.append(day,copy);list.appendChild(a);
     });
   }
