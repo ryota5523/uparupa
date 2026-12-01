@@ -132,9 +132,20 @@ function vertices(p){
 }
 function project(poly,axis){let lo=Infinity,hi=-Infinity;for(const v of poly){const d=v.x*axis.x+v.y*axis.y;lo=Math.min(lo,d);hi=Math.max(hi,d)}return{lo,hi}}
 function support(poly,axis,max){let best=poly[0],val=best.x*axis.x+best.y*axis.y;for(const v of poly){const d=v.x*axis.x+v.y*axis.y;if(max?d>val:d<val){best=v;val=d}}return best}
-function collide(a,b){const pa=vertices(a),pb=vertices(b);let min=Infinity,n=null;for(const poly of [pa,pb])for(let i=0;i<2;i++){const p=poly[i],q=poly[i+1],dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy),axis={x:-dy/len,y:dx/len},A=project(pa,axis),B=project(pb,axis),over=Math.min(A.hi,B.hi)-Math.max(A.lo,B.lo);if(over<=0)return null;if(over<min){min=over;n=axis}}
-const d={x:b.x-a.x,y:b.y-a.y};if(d.x*n.x+d.y*n.y<0){n.x=-n.x;n.y=-n.y}
-const sa=support(pa,n,true),sb=support(pb,n,false),pt={x:(sa.x+sb.x)/2,y:(sa.y+sb.y)/2};return{n,depth:min,pt}}
+function collide(a,b){
+ const pa=vertices(a),pb=vertices(b);let min=Infinity,n=null;
+ // 六角形の全辺をSAT軸として検査する。先頭2辺だけだと衝突方向を誤り、落下時に跳ねる
+ for(const poly of [pa,pb])for(let i=0;i<poly.length;i++){
+  const p=poly[i],q=poly[(i+1)%poly.length],dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy);
+  if(!len)continue;
+  const axis={x:-dy/len,y:dx/len},A=project(pa,axis),B=project(pb,axis),over=Math.min(A.hi,B.hi)-Math.max(A.lo,B.lo);
+  if(over<=0)return null;
+  if(over<min){min=over;n=axis}
+ }
+ const d={x:b.x-a.x,y:b.y-a.y};if(d.x*n.x+d.y*n.y<0){n.x=-n.x;n.y=-n.y}
+ const sa=support(pa,n,true),sb=support(pb,n,false),pt={x:(sa.x+sb.x)/2,y:(sa.y+sb.y)/2};
+ return{n,depth:min,pt}
+}
 function impulse(a,b,n,pt,depth){const ia=a?1:0,ib=b?1:0;if(!ia&&!ib)return;const correction=Math.max(depth-.5,0)*.12/(ia+ib);if(a){a.x-=n.x*correction*ia;a.y-=n.y*correction*ia}if(b){b.x+=n.x*correction*ib;b.y+=n.y*correction*ib}
 const ra=a?{x:pt.x-a.x,y:pt.y-a.y}:{x:0,y:0},rb=b?{x:pt.x-b.x,y:pt.y-b.y}:{x:0,y:0};
 const va=a?{x:a.vx-a.wa*ra.y,y:a.vy+a.wa*ra.x}:{x:0,y:0},vb=b?{x:b.vx-b.wa*rb.y,y:b.vy+b.wa*rb.x}:{x:0,y:0};
