@@ -68,10 +68,20 @@
   document.getElementById("greeting-close").addEventListener("click",closeImage);
   modal.addEventListener("click",e=>{if(e.target===modal)closeImage();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape")closeImage();});
-  fetch(API+"/api/greetings").then(r=>{
-    if(!r.ok)throw new Error("API status "+r.status);
-    return r.json();
-  }).then(data=>{
+  async function loadGreetings(){
+    // ページを開いたタイミングで公式の最新カードを同期してから一覧を取得する
+    // 同じ月に何度開いても、保存済みカードはWorker側で重複登録しない前提
+    try{
+      const sync=await fetch(API+"/api/greeting/sync",{method:"POST"});
+      if(!sync.ok)throw new Error("同期 status "+sync.status);
+    }catch(error){
+      console.warn("最新カードの同期に失敗しました。保存済みカードを表示します。",error);
+    }
+    const response=await fetch(API+"/api/greetings");
+    if(!response.ok)throw new Error("API status "+response.status);
+    return response.json();
+  }
+  loadGreetings().then(data=>{
     const items=data.items||data.greetings||data.results||[];
     if(!data.ok || !Array.isArray(items))throw new Error("API response format invalid");
     if(!items.length){
