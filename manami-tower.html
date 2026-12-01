@@ -100,16 +100,19 @@ function draw(){
  const target=Math.max(0,stageH*.38-highest);
  cameraY+=(target-cameraY)*.13;
  ctx.save();ctx.translate(0,-cameraY);
- const floor=stageH-18;
- ctx.fillStyle="#f6dada";ctx.fillRect(0,floor,stageW,18);ctx.fillStyle="#e60012";ctx.fillRect(0,floor,stageW,3);
- ctx.fillStyle="#b98f89";ctx.font="700 10px sans-serif";ctx.textAlign="center";ctx.fillText("ここに積み上げよう！",stageW/2,floor+14);
  bodies.forEach(p=>drawPiece(p));
  if(active&&!active.inWorld){
    drawPiece(active,true);
-   ctx.strokeStyle="rgba(230,0,18,.75)";ctx.lineWidth=1.5;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(active.x,active.y+active.h/2);ctx.lineTo(active.x,floor);ctx.stroke();ctx.setLineDash([]);
-   ctx.fillStyle="#e60012";ctx.beginPath();ctx.moveTo(active.x,floor-2);ctx.lineTo(active.x-5,floor-10);ctx.lineTo(active.x+5,floor-10);ctx.closePath();ctx.fill();
+   const worldFloor=stageH-18+cameraY;
+   ctx.strokeStyle="rgba(230,0,18,.75)";ctx.lineWidth=1.5;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(active.x,active.y+active.h/2);ctx.lineTo(active.x,worldFloor);ctx.stroke();ctx.setLineDash([]);
+   ctx.fillStyle="#e60012";ctx.beginPath();ctx.moveTo(active.x,worldFloor-2);ctx.lineTo(active.x-5,worldFloor-10);ctx.lineTo(active.x+5,worldFloor-10);ctx.closePath();ctx.fill();
  }
  ctx.restore();
+ // 床とステージ下端はカメラ移動の影響を受けず、画面上の同じ位置に固定
+ const floor=stageH-18;
+ ctx.fillStyle="#f6dada";ctx.fillRect(0,floor,stageW,18);
+ ctx.fillStyle="#e60012";ctx.fillRect(0,floor,stageW,3);
+ ctx.fillStyle="#b98f89";ctx.font="700 10px sans-serif";ctx.textAlign="center";ctx.fillText("ここに積み上げよう！",stageW/2,floor+14);
 }
 function hud(){$("towerScore").textContent=score;$("towerBest").textContent=best;$("towerNext").textContent=(spawnIndex%4+1)+" / 4"}
 function makePiece(){const kind=Math.floor(Math.random()*4),img=photos[kind],h=Math.min(112,stageH*.19),ratio=img.naturalWidth/img.naturalHeight,w=h*ratio;return{x:stageW/2,y:cameraY+Math.max(65,Math.min(112,stageH*.16)),vx:0,vy:0,a:(Math.random()-.5)*.12,wa:0,w,h,kind,img,inWorld:false,quiet:0}}
@@ -146,7 +149,7 @@ if(b){b.vx+=ix;b.vy+=iy;b.wa+=cross(rb,{x:ix,y:iy})*invIb}
 const tx=-n.y,ty=n.x,vt=rv.x*tx+rv.y*ty,fr=Math.max(-j*.68,Math.min(j*.68,-vt/denom)),fx=fr*tx,fy=fr*ty;
 if(a){a.vx-=fx;a.vy-=fy;a.wa-=cross(ra,{x:fx,y:fy})*invIa}
 if(b){b.vx+=fx;b.vy+=fy;b.wa+=cross(rb,{x:fx,y:fy})*invIb}}
-function floorSolve(p){const poly=vertices(p),bottom=stageH-8;let maxY=-Infinity;for(const v of poly)maxY=Math.max(maxY,v.y);if(maxY>bottom){p.y-=maxY-bottom;p.vy=p.vy>1.2?-p.vy*.04:0;p.vx*=.38;p.wa*=.30;if(Math.abs(p.vy)<.35)p.vy=0;if(Math.abs(p.wa)<.012)p.wa=0}}
+function floorSolve(p){const poly=vertices(p),bottom=stageH-8+cameraY;let maxY=-Infinity;for(const v of poly)maxY=Math.max(maxY,v.y);if(maxY>bottom){p.y-=maxY-bottom;p.vy=p.vy>1.2?-p.vy*.04:0;p.vx*=.38;p.wa*=.30;if(Math.abs(p.vy)<.35)p.vy=0;if(Math.abs(p.wa)<.012)p.wa=0}}
 function physics(dt){for(const p of bodies){if(p.sleeping)continue;p.vy+=G*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.wa*dt;
 // 空中は自然に減速、接地後は強い摩擦で横滑りを抑える
 p.vx*=.91;p.vy*=.995;p.wa*=.84;
@@ -157,7 +160,7 @@ for(const p of bodies){const speed=Math.abs(p.vx)+Math.abs(p.vy)+Math.abs(p.wa)*
 }
 function endGame(){playing=false;active=null;$("overlayTitle").textContent="タワー崩壊…！";$("overlayText").textContent="今回の記録は "+score+" ピース！もう一回チャレンジしてみよう。";$("towerOverlay").hidden=false}
 function loop(t){if(!playing)return;const dt=Math.min((t-last||16.67)/16.67,1.5);last=t;physics(dt);
-if(bodies.some(p=>p.y>stageH+p.h*1.2||p.x< -p.w*1.5||p.x>stageW+p.w*1.5)){endGame();draw();return}
+if(bodies.some(p=>p.y-cameraY>stageH+p.h*1.2||p.x< -p.w*1.5||p.x>stageW+p.w*1.5)){endGame();draw();return}
 if(bodies.length){const newest=bodies[bodies.length-1],quiet=Math.abs(newest.vx)+Math.abs(newest.vy)+Math.abs(newest.wa)*35<.65;if(quiet)newest.quiet=(newest.quiet||0)+1;else newest.quiet=0;if(newest.quiet>28&&!active){newest.quiet=-1000;score=bodies.length;if(score>best){best=score;try{localStorage.setItem(BEST_KEY,String(best))}catch(e){}}hud();spawn()}}
 draw();raf=requestAnimationFrame(loop)}
 function loadPhotos(){const files=["assets/manami-piece-1.webp","assets/manami-piece-2.webp","assets/manami-piece-3.webp","assets/manami-piece-4.webp"];photos=files.map(src=>{const img=new Image();img.src=src;return img});Promise.all(photos.map(img=>new Promise(resolve=>{if(img.complete&&img.naturalWidth)return resolve();img.onload=resolve;img.onerror=resolve}))).then(()=>{photosReady=photos.every(img=>img.naturalWidth>0);$("towerStart").disabled=!photosReady;$("towerStart").textContent=photosReady?"ゲームスタート":"画像を読み込み中…";if(!photosReady){$("overlayText").textContent="まなみん画像を読み込めませんでした。ページを再読み込みしてね。"}})}
