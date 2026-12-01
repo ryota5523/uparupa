@@ -122,14 +122,11 @@ function move(dx){if(!playing||!active||active.inWorld)return;active.x=Math.max(
 function rotate(){if(playing&&active&&!active.inWorld)active.a+=Math.PI/12}
 function drop(){if(!playing||!active||active.inWorld)return;active.inWorld=true;active.vy=1.2;bodies.push(active);active=null;settleFrames=0}
 function vertices(p){
- // 写真の外枠ではなく、全身シルエットに沿った細身の多角形を当たり判定に使う
+ // SAT衝突判定が安定する凸形状。透明な写真はそのまま、当たり判定だけ細身にする
  const c=Math.cos(p.a),s=Math.sin(p.a),w=p.w,h=p.h;
  const shape=[
-  [-.105,-.48],[.105,-.48],[.19,-.37],[.31,-.27],
-  [.39,-.12],[.27,-.035],[.19,.10],[.29,.27],
-  [.25,.47],[.07,.47],[0,.24],[-.07,.47],
-  [-.25,.47],[-.29,.27],[-.19,.10],[-.27,-.035],
-  [-.39,-.12],[-.31,-.27],[-.19,-.37]
+  [-.12,-.48],[.12,-.48],[.34,-.12],[.30,.48],
+  [-.30,.48],[-.34,-.12]
  ];
  return shape.map(([nx,ny])=>{const x=nx*w,y=ny*h;return{x:p.x+x*c-y*s,y:p.y+x*s+y*c}});
 }
@@ -138,12 +135,12 @@ function support(poly,axis,max){let best=poly[0],val=best.x*axis.x+best.y*axis.y
 function collide(a,b){const pa=vertices(a),pb=vertices(b);let min=Infinity,n=null;for(const poly of [pa,pb])for(let i=0;i<2;i++){const p=poly[i],q=poly[i+1],dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy),axis={x:-dy/len,y:dx/len},A=project(pa,axis),B=project(pb,axis),over=Math.min(A.hi,B.hi)-Math.max(A.lo,B.lo);if(over<=0)return null;if(over<min){min=over;n=axis}}
 const d={x:b.x-a.x,y:b.y-a.y};if(d.x*n.x+d.y*n.y<0){n.x=-n.x;n.y=-n.y}
 const sa=support(pa,n,true),sb=support(pb,n,false),pt={x:(sa.x+sb.x)/2,y:(sa.y+sb.y)/2};return{n,depth:min,pt}}
-function impulse(a,b,n,pt,depth){const ia=a?1:0,ib=b?1:0;if(!ia&&!ib)return;const correction=Math.max(depth-.35,0)*.22/(ia+ib);if(a){a.x-=n.x*correction*ia;a.y-=n.y*correction*ia}if(b){b.x+=n.x*correction*ib;b.y+=n.y*correction*ib}
+function impulse(a,b,n,pt,depth){const ia=a?1:0,ib=b?1:0;if(!ia&&!ib)return;const correction=Math.max(depth-.5,0)*.12/(ia+ib);if(a){a.x-=n.x*correction*ia;a.y-=n.y*correction*ia}if(b){b.x+=n.x*correction*ib;b.y+=n.y*correction*ib}
 const ra=a?{x:pt.x-a.x,y:pt.y-a.y}:{x:0,y:0},rb=b?{x:pt.x-b.x,y:pt.y-b.y}:{x:0,y:0};
 const va=a?{x:a.vx-a.wa*ra.y,y:a.vy+a.wa*ra.x}:{x:0,y:0},vb=b?{x:b.vx-b.wa*rb.y,y:b.vy+b.wa*rb.x}:{x:0,y:0};
 const rv={x:vb.x-va.x,y:vb.y-va.y},vn=rv.x*n.x+rv.y*n.y;if(vn>0)return;
 const cross=(r,v)=>r.x*v.y-r.y*v.x,invIa=a?12/(a.w*a.w+a.h*a.h):0,invIb=b?12/(b.w*b.w+b.h*b.h):0;
-const denom=ia+ib+(a?cross(ra,n)**2*invIa:0)+(b?cross(rb,n)**2*invIb:0);const restitution=vn< -1.5?.08:0;const j=-(1+restitution)*vn/denom,ix=j*n.x,iy=j*n.y;
+const denom=ia+ib+(a?cross(ra,n)**2*invIa:0)+(b?cross(rb,n)**2*invIb:0);const restitution=0;const j=-(1+restitution)*vn/denom,ix=j*n.x,iy=j*n.y;
 if(a){a.vx-=ix;a.vy-=iy;a.wa-=cross(ra,{x:ix,y:iy})*invIa}
 if(b){b.vx+=ix;b.vy+=iy;b.wa+=cross(rb,{x:ix,y:iy})*invIb}
 const tx=-n.y,ty=n.x,vt=rv.x*tx+rv.y*ty,fr=Math.max(-j*.68,Math.min(j*.68,-vt/denom)),fx=fr*tx,fy=fr*ty;
