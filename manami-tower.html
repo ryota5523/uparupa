@@ -97,8 +97,11 @@ function draw(){
  // タワーが高くなるほど視点を上へ送り、積み上がった姿を画面内に保つ
  let highest=stageH-18;
  for(const p of bodies){for(const v of vertices(p))highest=Math.min(highest,v.y)}
- const target=Math.max(0,stageH*.38-highest);
- cameraY+=(target-cameraY)*.13;
+ // 落下中・接触中はカメラを動かさない。静止したタワーだけを追従し、
+ // ピースを落とした瞬間に操作中のピースまで跳ね上がって見える現象を防ぐ
+ const towerSettled=bodies.length>0&&bodies.every(p=>p.sleeping);
+ const target=towerSettled?Math.max(0,stageH*.38-highest):cameraY;
+ cameraY+=(target-cameraY)*.08;
  ctx.save();ctx.translate(0,-cameraY);
  bodies.forEach(p=>drawPiece(p));
  if(active&&!active.inWorld){
