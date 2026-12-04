@@ -123,14 +123,14 @@ h1{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 
 
 /* Flat section bands: alternate white and red without gaps */
-.wrap>section{
+.home-page .wrap>section{
   border:0;
   border-radius:0;
   box-shadow:none;
   margin:0 -18px;
   padding:28px 22px 30px;
 }
-.wrap>section:nth-of-type(odd){
+.home-page .wrap>section:nth-of-type(odd){
   background:#fff;
   color:#4a241d;
   --text:#4a241d;
@@ -139,7 +139,7 @@ h1{-webkit-user-select:none;user-select:none;touch-action:manipulation}
   --soft:#fff7f7;
   --card:#fff;
 }
-.wrap>section:nth-of-type(even){
+.home-page .wrap>section:nth-of-type(even){
   background:#e60012;
   color:#fff;
   --text:#fff;
@@ -148,7 +148,7 @@ h1{-webkit-user-select:none;user-select:none;touch-action:manipulation}
   --soft:rgba(255,255,255,.12);
   --card:transparent;
 }
-.wrap>section.hero{
+.home-page .wrap>section.hero{
   background:#e60012;
   color:#fff;
   border:0;
@@ -415,7 +415,7 @@ footer{font-size:.76rem;padding-bottom:8px}
 
 /* Prevent the shared page bands from extending beyond the viewport on mobile */
 @media(max-width:520px){
-  .wrap>section{margin-left:-14px;margin-right:-14px}
+  .home-page .wrap>section{margin-left:-14px;margin-right:-14px}
   .wrap>header{margin-left:-14px !important;margin-right:-14px !important}
 }
 
