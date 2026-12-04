@@ -64,6 +64,35 @@
 .memo-chat-editor,.memo-extra{border-color:#e8ded9;background:#fff}
 .memo-chat-controls button.active,.memo-type-buttons button.active{color:#fff}
 
+
+/* MANAMI UI: consistent memo surfaces and touch feedback */
+.memo-form,.memo-chat-preview,.memo-chat-editor,.memo-extra,.memo-empty,
+.memo-entry,.memo-day,.memo-photo-placeholder{
+  box-shadow:none;border-radius:0
+}
+.memo-form input,.memo-form select,.memo-form textarea,
+.memo-chat-editor textarea,.memo-extra input,.memo-extra textarea{
+  border-radius:0;box-shadow:none;background:#fff
+}
+.memo-tabs button,.month-nav button,.memo-actions button,
+.memo-entry button,.memo-chat-controls button,.memo-chat-add,
+.memo-type-buttons button,.memo-submit,.memo-export,.memo-chat-export{
+  border-radius:0;box-shadow:none
+}
+.memo-day.selected,.memo-tabs button.active,
+.memo-chat-controls button.active,.memo-type-buttons button.active{
+  background:#e60012;border-color:#e60012;color:#fff
+}
+.memo-tabs button:active,.month-nav button:active,.memo-actions button:active,
+.memo-entry button:active,.memo-chat-controls button:active,
+.memo-chat-add:active,.memo-type-buttons button:active,
+.memo-submit:active,.memo-export:active,.memo-chat-export:active{
+  transform:scale(.98);filter:brightness(.96)
+}
+.memo-chat-preview{border:1px solid #e8ded9}
+.memo-chat-avatar{border-radius:50%;box-shadow:none}
+.memo-chat-bubble{box-shadow:none}
+
 </style><link rel="stylesheet" href="style.css?v=shared-20261118"></head><body><div class="appbar"><a href="index.html"><img src="logo.png" alt="" class="logo"><span><b>MANAMI</b><small>大野愛実 ファンサイト（非公式）</small></span></a></div><div class="wrap">
 <header><span class="badge">YOUR FAN LIFE</span><h1>推し活メモ</h1><p class="kana">Memories with Manamin</p></header>
 <nav><a href="index.html"><i class="ms">home</i>Home</a><a href="profile.html"><i class="ms">person</i>Profile</a><a href="schedule.html"><i class="ms">calendar_month</i>Schedule</a><a href="news.html"><i class="ms">newspaper</i>News</a><a href="works.html"><i class="ms">movie</i>Works</a><a href="blog.html"><i class="ms">edit_note</i>Blog</a></nav>
