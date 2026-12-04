@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>推し活メモ｜大野愛実 ファンサイト</title><link rel="stylesheet" href="style.css"><meta name="theme-color" content="#e60012">
 <style>
-.memo-form{display:grid;gap:12px}.memo-form label{display:grid;gap:5px;font-size:.82rem;font-weight:700;color:#76535a}.memo-form label[hidden]{display:none!important}.memo-form input,.memo-form select,.memo-form textarea{width:100%;padding:11px 12px;border:1px solid #ead5d9;border-radius:12px;background:#fff;font:inherit;font-size:.9rem;color:#30252a}.memo-form textarea{min-height:100px;resize:vertical}.memo-submit{border:0;border-radius:13px;padding:13px;background:#c91532;color:#fff;font:inherit;font-weight:800;cursor:pointer}.memo-note{font-size:.75rem;color:#987b82;margin:0}.memo-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}.memo-tabs{display:flex;gap:7px}.memo-tabs button,.month-nav button{border:1px solid #efd5da;border-radius:99px;padding:7px 13px;background:#fff;color:#94505e;font:inherit;font-size:.8rem}.memo-tabs button.active{background:#c91532;color:#fff;border-color:#c91532}.month-nav{display:flex;align-items:center;gap:12px}.month-nav strong{min-width:100px;text-align:center}.memo-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:14px}.memo-calendar .weekday{text-align:center;font-size:.7rem;color:#987b82;padding:5px 0}.memo-day{min-height:48px;border:1px solid #f1e2e5;border-radius:10px;background:#fff;color:#49383d;font:inherit;position:relative}.memo-day.selected{background:#c91532;color:#fff;border-color:#c91532}.memo-day.has:after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;border-radius:50%;background:#e66c82;transform:translateX(-50%)}.memo-day.selected.has:after{background:#fff}.memo-list{display:grid;gap:10px}.memo-entry{display:grid;grid-template-columns:76px minmax(0,1fr) 32px;gap:12px;align-items:start;padding:13px;border:1px solid #f0dfe2;border-radius:16px;background:#fff}.memo-entry img,.memo-photo-placeholder{width:76px;height:76px;object-fit:cover;border-radius:11px;background:#fff1f3}.memo-photo-placeholder{display:grid;place-items:center;font-size:.7rem;color:#c91532}.memo-entry .memo-date{font-size:.72rem;color:#c91532;font-weight:800}.memo-entry h3{margin:2px 0 4px;color:#33272b;font-size:.98rem}.memo-entry p{margin:0;color:#806e73;font-size:.83rem;white-space:pre-wrap;overflow-wrap:anywhere}.memo-entry button{border:0;background:#fff0f2;color:#c91532;border-radius:10px;padding:7px;cursor:pointer}.memo-empty{padding:20px;border-radius:14px;background:#fff7f8;color:#987b82;text-align:center;font-size:.86rem}.memo-status{font-size:.8rem;color:#c91532;min-height:1.3em}.memo-actions{display:flex;gap:7px;flex-wrap:wrap}.memo-actions button{border:1px solid #efd5da;border-radius:11px;padding:8px 11px;background:#fff;color:#a33b50;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}.memo-entry .memo-entry-actions{display:grid;gap:5px}.memo-entry .memo-entry-actions button{font-size:.75rem}.memo-entry .memo-entry-actions .edit{background:#fff5f6}
-.memo-chat-editor{display:grid;gap:10px;padding:13px;border:1px solid #ead5d9;border-radius:14px;background:#fffafa}
+.memo-form{display:grid;gap:12px}.memo-form label{display:grid;gap:5px;font-size:.82rem;font-weight:700;color:#80645e}.memo-form label[hidden]{display:none!important}.memo-form input,.memo-form select,.memo-form textarea{width:100%;padding:11px 12px;border:1px solid #e8ded9;border-radius:12px;background:#fff;font:inherit;font-size:.9rem;color:#30252a}.memo-form textarea{min-height:100px;resize:vertical}.memo-submit{border:0;border-radius:13px;padding:13px;background:#e60012;color:#fff;font:inherit;font-weight:800;cursor:pointer}.memo-note{font-size:.75rem;color:#80645e;margin:0}.memo-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}.memo-tabs{display:flex;gap:7px}.memo-tabs button,.month-nav button{border:1px solid #e8ded9;border-radius:99px;padding:7px 13px;background:#fff;color:#80645e;font:inherit;font-size:.8rem}.memo-tabs button.active{background:#e60012;color:#fff;border-color:#e60012}.month-nav{display:flex;align-items:center;gap:12px}.month-nav strong{min-width:100px;text-align:center}.memo-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:14px}.memo-calendar .weekday{text-align:center;font-size:.7rem;color:#80645e;padding:5px 0}.memo-day{min-height:48px;border:1px solid #eee4e0;border-radius:10px;background:#fff;color:#49383d;font:inherit;position:relative}.memo-day.selected{background:#e60012;color:#fff;border-color:#e60012}.memo-day.has:after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;border-radius:50%;background:#b83b35;transform:translateX(-50%)}.memo-day.selected.has:after{background:#fff}.memo-list{display:grid;gap:10px}.memo-entry{display:grid;grid-template-columns:76px minmax(0,1fr) 32px;gap:12px;align-items:start;padding:13px;border:1px solid #e8ded9;border-radius:16px;background:#fff}.memo-entry img,.memo-photo-placeholder{width:76px;height:76px;object-fit:cover;border-radius:11px;background:#fff5f5}.memo-photo-placeholder{display:grid;place-items:center;font-size:.7rem;color:#e60012}.memo-entry .memo-date{font-size:.72rem;color:#e60012;font-weight:800}.memo-entry h3{margin:2px 0 4px;color:#33272b;font-size:.98rem}.memo-entry p{margin:0;color:#806e73;font-size:.83rem;white-space:pre-wrap;overflow-wrap:anywhere}.memo-entry button{border:0;background:#fff5f5;color:#e60012;border-radius:10px;padding:7px;cursor:pointer}.memo-empty{padding:20px;border-radius:14px;background:#fffafa;color:#80645e;text-align:center;font-size:.86rem}.memo-status{font-size:.8rem;color:#e60012;min-height:1.3em}.memo-actions{display:flex;gap:7px;flex-wrap:wrap}.memo-actions button{border:1px solid #e8ded9;border-radius:11px;padding:8px 11px;background:#fff;color:#8f1d1d;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}.memo-entry .memo-entry-actions{display:grid;gap:5px}.memo-entry .memo-entry-actions button{font-size:.75rem}.memo-entry .memo-entry-actions .edit{background:#fffafa}
+.memo-chat-editor{display:grid;gap:10px;padding:13px;border:1px solid #e8ded9;border-radius:14px;background:#fffafa}
 .memo-chat-editor[hidden]{display:none}
 .memo-chat-preview{display:grid;gap:8px;height:420px;min-height:420px;max-height:420px;overflow:auto;padding:14px;border-radius:12px;background:linear-gradient(145deg,#e9f2ed,#dce9e2);background-size:cover;background-position:center;background-repeat:no-repeat}.memo-chat-avatar{width:42px;height:42px;min-width:42px;max-width:42px;min-height:42px;max-height:42px;flex:0 0 42px;object-fit:cover;object-position:center;border-radius:50%}.memo-chat-line{align-items:flex-end}.memo-chat-bubble{max-width:min(72%,560px);min-width:0}.memo-chat-log{width:100%;min-height:100%;align-content:start}
 .memo-chat-assets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -15,32 +15,32 @@
 .memo-chat-line.manami{margin-right:auto}
 .memo-chat-bubble{padding:9px 12px;border-radius:15px;background:#f1f1f1;color:#382e31;font-size:.84rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .memo-chat-line.mine .memo-chat-bubble{background:#9edc9a;color:#233322;border-top-right-radius:4px}
-.memo-chat-line.manami .memo-chat-bubble{background:#fff;color:#382e31;border:1px solid #eee4e6;border-top-left-radius:4px}
+.memo-chat-line.manami .memo-chat-bubble{background:#fff;color:#382e31;border:1px solid #e8ded9;border-top-left-radius:4px}
 .memo-chat-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.memo-chat-controls button,.memo-chat-add{border:1px solid #ead5d9;border-radius:99px;padding:7px 12px;background:#fff;color:#80515a;font:inherit;font-size:.78rem;cursor:pointer}
-.memo-chat-controls button.active{background:#c91532;border-color:#c91532;color:#fff}
-.memo-chat-editor textarea{width:100%;min-height:70px;padding:10px;border:1px solid #ead5d9;border-radius:11px;font:inherit;font-size:.88rem;resize:vertical}
-.memo-chat-remove{border:0;background:transparent;color:#c91532;font-size:.7rem;cursor:pointer;padding:2px 5px}
+.memo-chat-controls button,.memo-chat-add{border:1px solid #e8ded9;border-radius:99px;padding:7px 12px;background:#fff;color:#80645e;font:inherit;font-size:.78rem;cursor:pointer}
+.memo-chat-controls button.active{background:#e60012;border-color:#e60012;color:#fff}
+.memo-chat-editor textarea{width:100%;min-height:70px;padding:10px;border:1px solid #e8ded9;border-radius:11px;font:inherit;font-size:.88rem;resize:vertical}
+.memo-chat-remove{border:0;background:transparent;color:#e60012;font-size:.7rem;cursor:pointer;padding:2px 5px}
 .memo-chat-log{display:grid;gap:8px;margin-top:8px}
 .memo-chat-log .memo-chat-line{max-width:100%}
 .memo-chat-log .memo-chat-bubble{font-size:.8rem}
-.memo-actions .memo-submit{background:#c91532;color:#fff;border-color:#c91532}
+.memo-actions .memo-submit{background:#e60012;color:#fff;border-color:#e60012}
 .memo-type-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.memo-type-buttons button{padding:11px 4px;border:1px solid #ead5d9;background:#fff;color:#76535a;border-radius:11px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
-.memo-type-buttons button.active{background:#c91532;color:#fff;border-color:#c91532}
-.memo-extra{display:grid;gap:10px;padding:13px;border:1px solid #ead5d9;border-radius:13px;background:#fffafa}
+.memo-type-buttons button{padding:11px 4px;border:1px solid #e8ded9;background:#fff;color:#80645e;border-radius:11px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+.memo-type-buttons button.active{background:#e60012;color:#fff;border-color:#e60012}
+.memo-extra{display:grid;gap:10px;padding:13px;border:1px solid #e8ded9;border-radius:13px;background:#fffafa}
 .memo-extra[hidden]{display:none}
-.memo-extra label{display:grid;gap:5px;font-size:.82rem;font-weight:700;color:#76535a}
-.memo-extra input,.memo-extra textarea{width:100%;padding:10px 11px;border:1px solid #ead5d9;border-radius:10px;background:#fff;font:inherit;font-size:.88rem}
+.memo-extra label{display:grid;gap:5px;font-size:.82rem;font-weight:700;color:#80645e}
+.memo-extra input,.memo-extra textarea{width:100%;padding:10px 11px;border:1px solid #e8ded9;border-radius:10px;background:#fff;font:inherit;font-size:.88rem}
 .memo-extra textarea{min-height:130px;resize:vertical}
-.memo-setlist-preview{margin:5px 0 0;padding-left:24px;color:#6e555b;font-size:.82rem}
+.memo-setlist-preview{margin:5px 0 0;padding-left:24px;color:#80645e;font-size:.82rem}
 @media(max-width:420px){.memo-type-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* MANAMI UI DESIGN SYSTEM: memo colors and flat controls */
 .memo-form label,.memo-extra label{color:#80645e}
 .memo-form input,.memo-form select,.memo-form textarea,
 .memo-chat-editor textarea,.memo-extra input,.memo-extra textarea{
-  border-color:#f2d6d6;border-radius:0;color:#4a241d
+  border-color:#e8ded9;border-radius:0;color:#4a241d
 }
 .memo-submit,.memo-actions .memo-submit,.memo-day.selected,.memo-tabs button.active,
 .memo-chat-controls button.active,.memo-type-buttons button.active{
@@ -49,34 +49,34 @@
 .memo-submit,.memo-export,.memo-chat-export{border-radius:0}
 .memo-tabs button,.month-nav button,.memo-actions button,
 .memo-chat-controls button,.memo-chat-add,.memo-type-buttons button{
-  border-radius:0;border-color:#f2d6d6;color:#80645e
+  border-radius:0;border-color:#e8ded9;color:#80645e
 }
 .memo-entry,.memo-chat-editor,.memo-extra,.memo-empty{
   border-radius:0;box-shadow:none
 }
-.memo-entry{border:0;border-bottom:1px solid #f2d6d6;padding:13px 0}
+.memo-entry{border:0;border-bottom:1px solid #e8ded9;padding:13px 0}
 .memo-entry img,.memo-photo-placeholder{border-radius:0;background:#fff5f5}
 .memo-entry .memo-date,.memo-status,.memo-chat-remove{color:#e60012}
 .memo-entry button{border-radius:0;color:#e60012;background:#fff5f5}
-.memo-day{border-radius:0;border-color:#f2d6d6;color:#4a241d}
+.memo-day{border-radius:0;border-color:#e8ded9;color:#4a241d}
 .memo-day.has:after{background:#e60012}
-.memo-empty{background:#fff7f7;color:#80645e}
-.memo-chat-editor,.memo-extra{border-color:#f2d6d6;background:#fff}
+.memo-empty{background:#fffafa;color:#80645e}
+.memo-chat-editor,.memo-extra{border-color:#e8ded9;background:#fff}
 .memo-chat-controls button.active,.memo-type-buttons button.active{color:#fff}
 
 </style><link rel="stylesheet" href="style.css?v=shared-20261118"></head><body><div class="appbar"><a href="index.html"><img src="logo.png" alt="" class="logo"><span><b>MANAMI</b><small>大野愛実 ファンサイト（非公式）</small></span></a></div><div class="wrap">
 <header><span class="badge">YOUR FAN LIFE</span><h1>推し活メモ</h1><p class="kana">Memories with Manamin</p></header>
 <nav><a href="index.html"><i class="ms">home</i>Home</a><a href="profile.html"><i class="ms">person</i>Profile</a><a href="schedule.html"><i class="ms">calendar_month</i>Schedule</a><a href="news.html"><i class="ms">newspaper</i>News</a><a href="works.html"><i class="ms">movie</i>Works</a><a href="blog.html"><i class="ms">edit_note</i>Blog</a></nav>
 <section><h2>新しいメモ</h2><form id="memo-form" class="memo-form">
-<div><span style="font-size:.82rem;font-weight:700;color:#76535a">カテゴリ</span><div class="memo-type-buttons" id="memo-type-buttons"><button type="button" class="active" data-memo-type="ライブ">🎤 ライブ</button><button type="button" data-memo-type="ミーグリ">💬 ミーグリ</button><button type="button" data-memo-type="イベント">🎪 イベント</button><button type="button" data-memo-type="その他">✏️ その他</button></div><select id="memo-type" hidden aria-hidden="true" tabindex="-1"><option>ライブ</option><option>ミーグリ</option><option>イベント</option><option>その他</option></select></div>
+<div><span style="font-size:.82rem;font-weight:700;color:#80645e">カテゴリ</span><div class="memo-type-buttons" id="memo-type-buttons"><button type="button" class="active" data-memo-type="ライブ">🎤 ライブ</button><button type="button" data-memo-type="ミーグリ">💬 ミーグリ</button><button type="button" data-memo-type="イベント">🎪 イベント</button><button type="button" data-memo-type="その他">✏️ その他</button></div><select id="memo-type" hidden aria-hidden="true" tabindex="-1"><option>ライブ</option><option>ミーグリ</option><option>イベント</option><option>その他</option></select></div>
 <label id="memo-date-normal-label">日付<input type="date" id="memo-date" required></label><label id="memo-meet-date-label" hidden>ミーグリ開催日<select id="memo-meet-date" disabled><option value="">開催日を読み込み中…</option></select><span class="memo-note">登録されている開催日から選択してください。</span></label>
-<div id="memo-live-fields" class="memo-extra"><strong style="font-size:.86rem;color:#76535a">ライブの記録</strong><label>会場<input id="memo-venue" maxlength="120" placeholder="例：東京ドーム"></label><label>セットリスト<textarea id="memo-setlist" maxlength="5000" placeholder="1曲ずつ改行して入力&#10;例：&#10;Overture&#10;キュン&#10;ドレミソラシド"></textarea></label><p class="memo-note">曲順どおりに1曲ずつ改行してください。番号は自動で付きます。</p></div>
+<div id="memo-live-fields" class="memo-extra"><strong style="font-size:.86rem;color:#80645e">ライブの記録</strong><label>会場<input id="memo-venue" maxlength="120" placeholder="例：東京ドーム"></label><label>セットリスト<textarea id="memo-setlist" maxlength="5000" placeholder="1曲ずつ改行して入力&#10;例：&#10;Overture&#10;キュン&#10;ドレミソラシド"></textarea></label><p class="memo-note">曲順どおりに1曲ずつ改行してください。番号は自動で付きます。</p></div>
 
 <label id="memo-title-label">タイトル<input id="memo-title" maxlength="100" placeholder="例：日向坂46 ライブ！" required></label>
 <label id="memo-text-label">感想・思い出<textarea id="memo-text" maxlength="3000" placeholder="楽しかったこと、印象に残ったこと…"></textarea></label>
 <div id="memo-chat-editor" class="memo-chat-editor" hidden>
 <label>何部？<select id="memo-part"><option value="">部を選択</option><option value="1部">1部</option><option value="2部">2部</option><option value="3部">3部</option><option value="4部">4部</option><option value="5部">5部</option><option value="6部">6部</option></select></label>
-<strong style="font-size:.86rem;color:#76535a">ミーグリの会話</strong>
+<strong style="font-size:.86rem;color:#80645e">ミーグリの会話</strong>
 <div class="memo-chat-assets">
 <label>背景画像<input type="file" id="memo-chat-bg" accept="image/*"></label>
 <label>まなみんの写真<input type="file" id="memo-chat-manami" accept="image/*"></label>
@@ -84,10 +84,10 @@
 </div>
 <p class="memo-note">画像を選択しない場合は、デフォルトの背景とアイコンで表示します。</p>
 <div class="memo-chat-preview" id="memo-chat-preview"><div class="memo-empty">会話を追加すると、ここにトーク形式で表示されます。</div></div>
-<div class="memo-chat-controls"><span style="font-size:.76rem;color:#987b82">話した人：</span><button type="button" class="active" data-chat-speaker="me">自分</button><button type="button" data-chat-speaker="manami">まなみん</button></div>
+<div class="memo-chat-controls"><span style="font-size:.76rem;color:#80645e">話した人：</span><button type="button" class="active" data-chat-speaker="me">自分</button><button type="button" data-chat-speaker="manami">まなみん</button></div>
 <textarea id="memo-chat-input" maxlength="1000" placeholder="会話を入力してね…"></textarea>
 <button type="button" class="memo-chat-add" id="memo-chat-add">＋ メッセージを追加</button>
-<button type="button" class="memo-chat-export" id="memo-chat-export">トーク画像を作成</button><div id="memo-chat-save-area" hidden style="display:grid;gap:8px"><p class="memo-note">画像を長押しすると「写真に保存」できます。</p><img id="memo-chat-export-preview" alt="作成したミーグリトーク画像" style="display:block;width:100%;height:auto;border:1px solid #ead5d9;border-radius:10px"><button type="button" class="memo-chat-export" id="memo-chat-share">共有・写真に保存</button></div>
+<button type="button" class="memo-chat-export" id="memo-chat-export">トーク画像を作成</button><div id="memo-chat-save-area" hidden style="display:grid;gap:8px"><p class="memo-note">画像を長押しすると「写真に保存」できます。</p><img id="memo-chat-export-preview" alt="作成したミーグリトーク画像" style="display:block;width:100%;height:auto;border:1px solid #e8ded9;border-radius:10px"><button type="button" class="memo-chat-export" id="memo-chat-share">共有・写真に保存</button></div>
 <p class="memo-note">自分とまなみんの発言を交互に追加して、トーク履歴を作成できます。</p>
 </div>
 <p class="memo-note">メモと写真はこの端末のブラウザ内に保存されます。サーバーには送信しません。ブラウザのデータを消去すると一緒に消えるので注意してね。</p>
