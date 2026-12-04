@@ -31,6 +31,23 @@
 .greeting-modal img{border-radius:0}
 .greeting-modal button{border-radius:0}
 
+
+/* MANAMI UI: greeting archive responsive layout and touch feedback */
+.greeting-grid{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:18px 14px}
+.greeting-card button{min-height:44px}
+.greeting-card button:active{transform:scale(.985);filter:brightness(.97)}
+.greeting-card button:focus-visible,.greeting-modal button:focus-visible{
+  outline:2px solid #e60012;outline-offset:3px
+}
+.greeting-empty{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.greeting-modal{padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+.greeting-modal button{min-width:44px;min-height:44px;cursor:pointer}
+.greeting-modal button:active{transform:scale(.97);filter:brightness(.9)}
+@media(max-width:420px){
+  .greeting-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  .greeting-meta{padding:8px 0 11px}
+}
+
 </style>
 <link rel="stylesheet" href="style.css?v=shared-20261118"></head>
 <body>
