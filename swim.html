@@ -28,6 +28,15 @@ main{padding-top:0}
 .game-help summary::after{content:" ＋";font-weight:900}
 .game-help[open] summary::after{content:" −"}
 .game-help .memory-intro,.game-help .tower-intro,.game-help .swim-intro{margin:0;padding:5px 12px 10px;font-size:.78rem}
+
+/* MANAMI UI DESIGN SYSTEM: swim game */
+.swim-stat{border-radius:4px;box-shadow:none}
+#swimCanvas{border-radius:6px;box-shadow:none}
+.swim-controls button{border-radius:0;box-shadow:none}
+.swim-controls button:active{transform:scale(.96);filter:brightness(.94);box-shadow:none}
+nav{margin:0;padding:4px 4px calc(6px + env(safe-area-inset-bottom,0px));gap:0;flex-wrap:initial;overflow:visible;white-space:normal}
+nav a{padding:5px 0 2px}
+
 </style>
 </head>
 <body>
