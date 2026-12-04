@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schedule｜大野愛実 ファンサイト（非公式）</title>
-<link rel="stylesheet" href="style.css">
+
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="manifest" href="manifest.json">
@@ -77,6 +77,9 @@
 .schedule-page{max-width:100%;overflow:hidden}
 .upcoming-panel{border-radius:0;box-shadow:none}
 
+/* MANAMI UI: consistent tap feedback */
+.calendar-filter:active,.calendar-day:active,.calendar-controls button:active,.today-button:active{transform:scale(.97);filter:brightness(.96)}
+.calendar-filter:focus-visible,.calendar-day:focus-visible,.calendar-controls button:focus-visible,.today-button:focus-visible{outline:2px solid #e60012;outline-offset:2px}
 </style>
 <link rel="stylesheet" href="style.css?v=shared-20261118"></head>
 <body>
