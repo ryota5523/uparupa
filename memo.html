@@ -35,6 +35,35 @@
 .memo-extra textarea{min-height:130px;resize:vertical}
 .memo-setlist-preview{margin:5px 0 0;padding-left:24px;color:#6e555b;font-size:.82rem}
 @media(max-width:420px){.memo-type-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* MANAMI UI DESIGN SYSTEM: memo colors and flat controls */
+.memo-form label,.memo-extra label{color:#80645e}
+.memo-form input,.memo-form select,.memo-form textarea,
+.memo-chat-editor textarea,.memo-extra input,.memo-extra textarea{
+  border-color:#f2d6d6;border-radius:0;color:#4a241d
+}
+.memo-submit,.memo-actions .memo-submit,.memo-day.selected,.memo-tabs button.active,
+.memo-chat-controls button.active,.memo-type-buttons button.active{
+  background:#e60012;border-color:#e60012;color:#fff
+}
+.memo-submit,.memo-export,.memo-chat-export{border-radius:0}
+.memo-tabs button,.month-nav button,.memo-actions button,
+.memo-chat-controls button,.memo-chat-add,.memo-type-buttons button{
+  border-radius:0;border-color:#f2d6d6;color:#80645e
+}
+.memo-entry,.memo-chat-editor,.memo-extra,.memo-empty{
+  border-radius:0;box-shadow:none
+}
+.memo-entry{border:0;border-bottom:1px solid #f2d6d6;padding:13px 0}
+.memo-entry img,.memo-photo-placeholder{border-radius:0;background:#fff5f5}
+.memo-entry .memo-date,.memo-status,.memo-chat-remove{color:#e60012}
+.memo-entry button{border-radius:0;color:#e60012;background:#fff5f5}
+.memo-day{border-radius:0;border-color:#f2d6d6;color:#4a241d}
+.memo-day.has:after{background:#e60012}
+.memo-empty{background:#fff7f7;color:#80645e}
+.memo-chat-editor,.memo-extra{border-color:#f2d6d6;background:#fff}
+.memo-chat-controls button.active,.memo-type-buttons button.active{color:#fff}
+
 </style><link rel="stylesheet" href="style.css?v=shared-20261118"></head><body><div class="appbar"><a href="index.html"><img src="logo.png" alt="" class="logo"><span><b>MANAMI</b><small>大野愛実 ファンサイト（非公式）</small></span></a></div><div class="wrap">
 <header><span class="badge">YOUR FAN LIFE</span><h1>推し活メモ</h1><p class="kana">Memories with Manamin</p></header>
 <nav><a href="index.html"><i class="ms">home</i>Home</a><a href="profile.html"><i class="ms">person</i>Profile</a><a href="schedule.html"><i class="ms">calendar_month</i>Schedule</a><a href="news.html"><i class="ms">newspaper</i>News</a><a href="works.html"><i class="ms">movie</i>Works</a><a href="blog.html"><i class="ms">edit_note</i>Blog</a></nav>
