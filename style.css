@@ -494,7 +494,7 @@ button:active,.button:active,.btn:active,.memo-submit:active,.admin-button:activ
 section,.hero,.video,.item,.more,.hl a{
   box-shadow:none;
 }
-section{border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0 24px;background:#fff}
+section{border-radius:0;box-shadow:none}
 .hero{border-radius:0;box-shadow:none}
 .badge,.pill,.facts span,.chip,.cat{border-radius:0;box-shadow:none}
 .facts span{background:#fff;border:0;border-bottom:1px solid var(--line);padding:3px 8px}
