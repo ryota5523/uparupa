@@ -46,6 +46,22 @@
 .admin-message.show{display:block}.admin-message.error{background:#fff0ef;color:#a63a34}.admin-message.ok{background:#eff8f1;color:#39734a}
 .admin-note{font-size:.72rem;color:#a08a90;line-height:1.7;margin:12px 0 0}
 @media(max-width:620px){.admin-form-grid{grid-template-columns:1fr}.admin-field.full{grid-column:auto}.admin-head{align-items:flex-start}.admin-item{align-items:flex-start}.admin-item-actions{flex-direction:column}.admin-item-actions button{padding:7px 9px}}
+
+/* MANAMI UI DESIGN SYSTEM: admin utility */
+.admin-status,.admin-tab,.admin-card,.admin-field input,.admin-field textarea,
+.admin-field select,.admin-btn,.admin-item,.admin-item-actions button,
+.admin-empty,.admin-message{border-radius:0;box-shadow:none}
+.admin-card{border:0;border-bottom:1px solid var(--admin-line);padding-left:0;padding-right:0}
+.admin-field label,.admin-item-main strong{color:#4a241d}
+.admin-field input,.admin-field textarea,.admin-field select{border-color:#f2d6d6;background:#fff;color:#4a241d}
+.admin-field input:focus,.admin-field textarea:focus,.admin-field select:focus{border-color:#e60012;box-shadow:0 0 0 2px rgba(230,0,18,.08)}
+.admin-btn.secondary{background:#fff5f5;color:#e60012}
+.admin-btn.ghost{background:#f7f3f1;color:#80645e}
+.admin-btn.danger{background:#fff5f5;color:#b83c36}
+.admin-item{border:0;border-bottom:1px solid var(--admin-line);background:transparent;padding-left:0;padding-right:0}
+.admin-item-actions button{border-color:var(--admin-line);color:#80645e}
+.admin-empty{background:#fff7f7;color:#80645e}
+
 </style>
 <link rel="stylesheet" href="style.css?v=shared-20261118"></head>
 <body>
