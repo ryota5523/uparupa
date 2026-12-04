@@ -62,6 +62,17 @@
 .admin-item-actions button{border-color:var(--admin-line);color:#80645e}
 .admin-empty{background:#fff7f7;color:#80645e}
 
+
+/* MANAMI UI: compact, flat admin controls */
+.admin-status,.admin-tab,.admin-card,.admin-field input,.admin-field textarea,
+.admin-field select,.admin-btn,.admin-item,.admin-item-actions button,
+.admin-empty,.admin-message{border-radius:0;box-shadow:none}
+.admin-card{border:0;border-top:1px solid var(--admin-line);background:#fff;padding:18px 0}
+.admin-item{border:0;border-bottom:1px solid var(--admin-line);background:#fff;padding:12px 0}
+.admin-field input,.admin-field textarea,.admin-field select{border-color:var(--admin-line);background:#fff}
+.admin-tab{border-color:var(--admin-line)}
+.admin-tab.active{background:#e60012;border-color:#e60012;color:#fff}
+.admin-btn:active,.admin-tab:active,.admin-item-actions button:active{transform:scale(.98);filter:brightness(.96)}
 </style>
 <link rel="stylesheet" href="style.css?v=shared-20261118"></head>
 <body>
