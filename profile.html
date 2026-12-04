@@ -24,6 +24,23 @@
 #history .chip[aria-pressed="true"]{background:#e60012;border-color:#e60012;color:#fff}
 #history .tl{padding-left:22px}
 
+
+/* MANAMI UI: preserve official portrait ratio and prevent narrow-screen overflow */
+.member-profile{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.member-profile-photo{height:auto;max-height:440px;object-fit:contain;object-position:center;background:#fff}
+.member-profile-copy{min-width:0}
+.member-profile-copy dl{grid-template-columns:clamp(68px,18vw,88px) minmax(0,1fr)}
+.member-profile-copy dd{min-width:0;overflow-wrap:anywhere}
+#history .chips{gap:7px}
+#history .chip{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+#history .chip:active{transform:scale(.97);filter:brightness(.96)}
+#history .chip:focus-visible{outline:2px solid #e60012;outline-offset:2px}
+@media(max-width:560px){
+  .member-profile{grid-template-columns:minmax(0,1fr)}
+  .member-profile-photo{width:100%;max-height:480px;height:auto;object-fit:contain}
+  .member-profile-copy dl{grid-template-columns:76px minmax(0,1fr)}
+}
+
 </style><link rel="stylesheet" href="style.css?v=shared-20261118"></head><body><div class="appbar"><a href="index.html"><img src="logo.png" alt="" class="logo"><span><b>MANAMI</b><small>大野愛実 ファンサイト（非公式）</small></span></a></div><div class="wrap"><header><span class="badge">日向坂46 五期生</span><h1>Profile</h1><p class="kana">プロフィール</p></header><nav><a href="index.html"><i class="ms">home</i>Home</a><a href="profile.html" class="on"><i class="ms">person</i>Profile</a><a href="schedule.html"><i class="ms">calendar_month</i>Schedule</a><a href="news.html"><i class="ms">newspaper</i>News</a><a href="works.html"><i class="ms">movie</i>Works</a><a href="blog.html"><i class="ms">edit_note</i>Blog</a></nav>
 <section class="member-profile" aria-label="大野愛実 公式プロフィール">
 <img class="member-profile-photo" src="https://cdn.hinatazaka46.com/images/14/b5a/4c1a7493699ab29cafc970f70d483/1000_1000_102400.jpg" alt="大野愛実 日向坂46公式プロフィール写真" fetchpriority="high">
