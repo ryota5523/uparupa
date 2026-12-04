@@ -65,6 +65,22 @@ main{padding-top:0}
 .game-help summary::after{content:" ＋";font-weight:900}
 .game-help[open] summary::after{content:" −"}
 .game-help .memory-intro,.game-help .tower-intro,.game-help .swim-intro{margin:0;padding:5px 12px 10px;font-size:.78rem}
+
+/* MANAMI UI DESIGN SYSTEM: quiz */
+.quiz-panel,.quiz-start,.quiz-next,.quiz-retry,.quiz-endless,.quiz-score-live,
+.quiz-record,.quiz-option,.quiz-option .quiz-letter,.quiz-feedback{border-radius:0;box-shadow:none}
+.quiz-panel{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quiz-start,.quiz-next,.quiz-retry{background:#e60012}
+.quiz-endless{color:#e60012;border-color:#e60012}
+.quiz-score-live{background:#fff5f5;color:#e60012}
+.quiz-option{border-color:var(--line)}
+.quiz-option .quiz-letter{border-radius:0;background:#fff5f5;color:#e60012}
+.quiz-feedback{background:#fff7f7}
+.quiz-progress{border-radius:0}
+.quiz-progress span{border-radius:0}
+nav{margin:0;padding:4px 4px calc(6px + env(safe-area-inset-bottom,0px));gap:0;flex-wrap:initial;overflow:visible;white-space:normal}
+nav a{padding:5px 0 2px}
+
 </style>
 </head>
 <body>
