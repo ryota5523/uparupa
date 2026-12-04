@@ -481,3 +481,40 @@ nav a.on,nav a[aria-current="page"]{background:var(--accent);color:#fff}
 nav a.on i,nav a[aria-current="page"] i{color:#fff}
 button:active,.button:active,.btn:active,.memo-submit:active,.admin-button:active,.ar-button:active{transform:scale(.96);filter:brightness(.94)}
 @media(prefers-reduced-motion:reduce){button,.button,.btn,.memo-submit,.admin-button,.ar-button{transition:none}}
+
+
+/* MANAMI UI DESIGN SYSTEM: shared flat components and navigation */
+:root{
+  --bg:#fff;--card:#fff;--text:#4a241d;--sub:#80645e;
+  --accent:#e60012;--accent2:#fff1f1;--red:#e60012;
+  --line:#f2d6d6;--soft:#fff7f7;--navbg:rgba(255,255,255,.98);
+  --shadow:none;
+}
+.badge,.pill,.facts span,.chip,.cat,.links a,.tile,.sticker,
+section,.hero,.video,.item,.more,.hl a{
+  box-shadow:none;
+}
+section{border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0 24px;background:#fff}
+.hero{border-radius:0;box-shadow:none}
+.badge,.pill,.facts span,.chip,.cat{border-radius:0;box-shadow:none}
+.facts span{background:#fff;border:0;border-bottom:1px solid var(--line);padding:3px 8px}
+.stickers,.tiles{gap:10px}
+.sticker,.tile{border:0;border-bottom:1px solid var(--line);border-radius:0;transform:none;background:#fff;padding:12px 8px}
+.sticker:hover,.tile:hover{transform:none}
+.video{border-radius:0}
+.hl a,.links a{border-radius:0}
+.links a{border-width:0 0 1px;padding:12px 0}
+.chip{border-radius:0}
+nav a{border-radius:0;border-top:0;background:transparent}
+nav a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+nav a.on i{color:#fff}
+button,input,select,textarea{font-family:inherit}
+button:active,.more:active,.links a:active,.tile:active{transform:scale(.98);filter:brightness(.96)}
+img{max-width:100%}
+@media(max-width:520px){
+  .wrap{padding-left:16px;padding-right:16px}
+  section{padding-left:0;padding-right:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
