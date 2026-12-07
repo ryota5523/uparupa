@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="まなみん">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-.schedule-page{margin:0 -18px 34px;padding:0 0 26px;background:#fff;color:#4a241d}
+.schedule-page{margin:0 0 34px;padding:0 0 26px;background:#fff;color:#4a241d}
 .calendar-shell{background:#fff;padding:clamp(16px,4vw,28px) clamp(16px,4vw,24px);border:0;border-radius:0;box-shadow:none}
 .calendar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
 .calendar-kicker{font-size:.68rem;letter-spacing:.18em;font-weight:800;color:#e60012}
@@ -68,14 +68,14 @@
 .upcoming-list .no-events{color:#ffffffd9}
 .schedule-footnote{font-size:.75rem;line-height:1.7;color:#80645e;margin:14px 18px 0}
 @media(max-width:420px){.calendar-day{min-height:49px;padding-top:7px}.calendar-grid{gap:3px}.calendar-day .day-num{font-size:.82rem}.calendar-month{font-size:1.25rem}}
-@media(max-width:520px){.schedule-page{box-sizing:border-box;width:calc(100% + 28px);max-width:none;margin:0 -14px 34px;overflow:hidden}}
+@media(max-width:520px){.schedule-page{width:100%;margin:0 0 34px;overflow:hidden}}
 
 /* MANAMI UI DESIGN SYSTEM: schedule */
 .calendar-filters{overflow:visible;flex-wrap:wrap;padding-bottom:8px}
 .calendar-filter{border-radius:0}
 .calendar-day,.calendar-controls button,.today-button{box-shadow:none}
 .calendar-grid{min-width:0}
-.schedule-page{max-width:100%;overflow:hidden}
+.schedule-page{width:100%;max-width:100%;margin-left:auto;margin-right:auto;overflow:hidden}
 .upcoming-panel{border-radius:0;box-shadow:none}
 
 /* MANAMI UI: consistent tap feedback */
