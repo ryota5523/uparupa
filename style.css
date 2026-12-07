@@ -473,6 +473,7 @@ button:disabled,button:disabled:active{transform:none;filter:none}
 /* MANAMI UI system: shared flat surfaces and consistent controls */
 :root{--shadow:none;--radius-card:0px;--radius-control:4px}
 section,.ar-card,.greeting-card,.blog-card,.memo-card,.admin-card,.admin-panel,.calendar-shell,.article-content{border-radius:0;box-shadow:none}
+.calendar-shell{border:0}
 button,.button,.btn,.memo-submit,.admin-button,.ar-button,input,select,textarea{border-radius:4px}
 .tile,.sticker,.links a,.chip,.facts span,.badge,.pill,.cat{border-radius:0;box-shadow:none}
 .video,.egg .egg-b,.peek .say{border-radius:0;box-shadow:none}
