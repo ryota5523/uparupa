@@ -512,7 +512,8 @@ button,input,select,textarea{font-family:inherit}
 button:active,.more:active,.links a:active,.tile:active{transform:scale(.98);filter:brightness(.96)}
 img{max-width:100%}
 @media(max-width:520px){
-  .wrap{padding-left:16px;padding-right:16px}
+  /* .wrap already has a viewport-relative width; avoid adding a second side gutter */
+  .wrap{padding-left:0;padding-right:0}
   section{padding-left:0;padding-right:0}
 }
 @media(prefers-reduced-motion:reduce){
