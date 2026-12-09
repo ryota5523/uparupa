@@ -7,16 +7,18 @@
 <div class="fc-stats"><div class="fc-pill">残りのカニ <b id="remaining">8</b> 匹</div><div class="fc-pill">ライフ <b id="lives">❤️❤️❤️</b></div></div>
 <div class="fc-rules"><div class="fc-rule"><span class="mini"><i class="h"></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i></span>各色に1匹</div><div class="fc-rule"><span class="mini"><i class="h"></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i></span>縦横に1匹ずつ</div><div class="fc-rule"><span class="mini"><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i></span>隣り合わない</div></div>
 <div class="fc-board-wrap"><div class="fc-board" id="board" aria-label="8×8のカニ探し盤面"></div></div><div class="fc-status" id="status" aria-live="polite">色分けされたマスを手がかりに、隠れた8匹を探そう！</div><div class="fc-actions"><button class="secondary" id="new">新しい盤面</button></div></main></div>
-<div class="fc-modal open" id="intro"><div class="fc-modal-box"><h2>🦀 カニを探せ</h2><p>8匹のカニが色分けされたマスに隠れているよ。各色・各行・各列に1匹ずつ、カニ同士は斜めも含めて隣り合わないよ。<br><br>各色・各行・各列に1匹ずつ。カニ同士は斜めも含めて隣り合わないよ。条件を手がかりに8匹を見つけよう。カニがいると思うマスはダブルタップ、いないマスはタップで×印。間違いは3回まで！</p><button id="start">ゲームスタート</button></div></div>
+<div class="fc-modal open" id="intro"><div class="fc-modal-box"><h2>🦀 カニを探せ</h2><p>8匹のカニが隠れているよ。各色・各行・各列に1匹ずつ。カニ同士は斜めも含めて隣り合わないよ。色の形と配置を手がかりに、順番に候補を絞っていこう。カニがいると思うマスはダブルタップ、いないマスはタップで×印。間違いは3回まで！</p><button id="start">ゲームスタート</button></div></div>
 <div class="fc-modal" id="result"><div class="fc-modal-box"><h2 id="resultTitle">クリア！</h2><p id="resultText"></p><button id="next">もう一度あそぶ</button></div></div>
 <div class="fc-modal" id="help"><div class="fc-modal-box"><h2>遊び方</h2><p>・正解だと思うカニをダブルタップ<br>・カニがいないマスを1回タップで×印<br>・ドラッグするとなぞったマスに×印<br>・各色、縦1列、横1列にカニは1匹ずつ<br>・カニ同士は斜めも含めて隣接しない<br>・間違いは3回まで！</p><button id="closeHelp">閉じる</button></div></div>
 <script>
 (()=>{const S=8,colors=['#ef5350','#ff9800','#fdd835','#9ccc65','#26a69a','#29b6f6','#5c6bc0','#ab47bc'];let solution,regions,state,lives,ended,cleared,pending=null,lastTap=0,lastKey='',dragging=false,dragVal=2,dragged=new Set(),down=null,moved=false;
 const $=id=>document.getElementById(id),shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function generate(){
-  const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
-  function makeSolution(){
-    const cols=Array(S).fill(-1),used=Array(S).fill(false),sol=Array.from({length:S},()=>Array(S).fill(false));
+  const REGION_IDS=['R','O','Y','L','G','C','B','V'];
+  const dirs=[[-1,0],[1,0],[0,-1],[0,1]];
+  const adjacent=(r1,c1,r2,c2)=>Math.abs(r1-r2)<=1&&Math.abs(c1-c2)<=1;
+  function makeTargets(){
+    const cols=Array(S).fill(-1),used=Array(S).fill(false);
     function dfs(r){
       if(r===S)return true;
       for(const c of shuffle([...Array(S).keys()])){
@@ -27,61 +29,85 @@ function generate(){
       }
       return false;
     }
-    dfs(0);cols.forEach((c,r)=>sol[r][c]=true);
-    return {cols,sol};
+    dfs(0);
+    const sol=Array.from({length:S},()=>Array(S).fill(false));
+    const coords=cols.map((c,r)=>({r,c}));
+    coords.forEach(({r,c})=>sol[r][c]=true);
+    return {sol,coords};
   }
-  function makeRegions(cols){
-    const regs=Array.from({length:S},()=>Array(S).fill(-1));
-    const sizes=Array(S).fill(1);
-    cols.forEach((c,r)=>regs[r][c]=r);
+  function makeRegions(coords){
+    const ids=shuffle(REGION_IDS),caps=shuffle([1,2,3,6,9,12,15,16]);
+    const grid=Array.from({length:S},()=>Array(S).fill(null)),counts={};
+    ids.forEach((id,i)=>{counts[id]=1;const p=coords[i];grid[p.r][p.c]=id});
     let left=56,guard=0;
-    while(left&&guard++<3000){
-      const options=[];
-      for(let k=0;k<S;k++){
-        if(sizes[k]>=8)continue;
-        for(let r=0;r<S;r++)for(let c=0;c<S;c++)if(regs[r][c]===k){
-          for(const [dr,dc] of dirs){
+    while(left>0&&guard++<1800){
+      const pool=shuffle(ids.filter(id=>counts[id]<caps[ids.indexOf(id)]));
+      let moved=false;
+      for(const id of pool){
+        const candidates=[];
+        for(let r=0;r<S;r++)for(let c=0;c<S;c++)if(grid[r][c]===id){
+          for(const [dr,dc] of shuffle(dirs)){
             const y=r+dr,x=c+dc;
-            if(y>=0&&y<S&&x>=0&&x<S&&regs[y][x]===-1)options.push([k,y,x]);
+            if(y<0||y>=S||x<0||x>=S||grid[y][x]!==null)continue;
+            if(coords.some(p=>p.r===y&&p.c===x))continue;
+            let same=0;
+            for(const [ar,ac] of dirs){const yy=y+ar,xx=x+ac;if(yy>=0&&yy<S&&xx>=0&&xx<S&&grid[yy][xx]===id)same++}
+            candidates.push({r:y,c:x,penalty:same>=2?1:0});
           }
         }
+        if(candidates.length){
+          const min=Math.min(...candidates.map(x=>x.penalty));
+          const choices=candidates.filter(x=>x.penalty===min),p=choices[Math.random()*choices.length|0];
+          grid[p.r][p.c]=id;counts[id]++;left--;moved=true;break;
+        }
       }
-      if(!options.length)return null;
-      const [k,y,x]=options[Math.random()*options.length|0];
-      regs[y][x]=k;sizes[k]++;left--;
+      if(!moved)return null;
     }
-    return left===0?regs:null;
+    return left===0?grid:null;
   }
-  function solutionCount(regs){
-    const chosen=Array(S).fill(-1),usedCols=Array(S).fill(false),usedRegs=Array(S).fill(false);
-    let count=0,first=null;
-    function visit(r){
+  function countSolutions(regs){
+    const cols=Array(S).fill(-1),usedC=Array(S).fill(false),usedR=new Set();let count=0,first=null;
+    function dfs(r){
       if(count>1)return;
-      if(r===S){count++;if(!first)first=chosen.slice();return;}
+      if(r===S){count++;if(!first)first=cols.slice();return}
       for(let c=0;c<S;c++){
-        const k=regs[r][c];
-        if(usedCols[c]||usedRegs[k]||(r>0&&Math.abs(chosen[r-1]-c)<=1))continue;
-        usedCols[c]=true;usedRegs[k]=true;chosen[r]=c;
-        visit(r+1);
-        usedCols[c]=false;usedRegs[k]=false;chosen[r]=-1;
+        const id=regs[r][c];if(usedC[c]||usedR.has(id))continue;
+        let near=false;for(let pr=0;pr<r;pr++)if(adjacent(pr,cols[pr],r,c)){near=true;break}
+        if(near)continue;
+        cols[r]=c;usedC[c]=true;usedR.add(id);dfs(r+1);
+        usedR.delete(id);usedC[c]=false;cols[r]=-1;
         if(count>1)return;
       }
     }
-    visit(0);
-    return {count,first};
+    dfs(0);return {count,first};
   }
-  let fallback=null;
-  for(let attempt=0;attempt<1800;attempt++){
-    const p=makeSolution(),regs=makeRegions(p.cols);
+  function hasStarterClues(regs){
+    let blocks=0;
+    for(let r=0;r<S-1;r++)for(let c=0;c<S-1;c++){
+      const id=regs[r][c];
+      if(regs[r][c+1]===id&&regs[r+1][c]===id&&regs[r+1][c+1]===id)blocks++;
+    }
+    if(blocks>2)return false;
+    return REGION_IDS.filter(id=>regs.flat().filter(x=>x===id).length<=3).length>=2;
+  }
+  let unique=null;
+  for(let attempt=0;attempt<1000;attempt++){
+    const {sol,coords}=makeTargets(),regs=makeRegions(coords);
     if(!regs)continue;
-    const check=solutionCount(regs);
-    fallback={sol:p.sol,regs};
-    if(check.count===1)return fallback;
+    const check=countSolutions(regs);
+    if(check.count!==1)continue;
+    if(!unique)unique={sol,regs};
+    if(hasStarterClues(regs))return {sol,regs};
   }
-  // 生成に時間がかかる端末向けの保険。領域は必ず連結・各8マスで構成。
-  return fallback||(()=>{const p=makeSolution();return{sol:p.sol,regs:Array.from({length:S},(_,r)=>Array.from({length:S},(_,c)=>r))}})();
+  if(unique)return unique;
+  // 最終保険も必ず一意解の盤面だけを採用する
+  for(let attempt=0;attempt<5000;attempt++){
+    const {sol,coords}=makeTargets(),regs=makeRegions(coords);
+    if(regs&&countSolutions(regs).count===1)return {sol,regs};
+  }
+  throw new Error('一意に解ける盤面を生成できませんでした');
 }
-function fresh(){let p=generate();solution=p.sol;regions=p.regs;state=Array.from({length:S},()=>Array(S).fill(0));lives=3;ended=false;cleared=false;clearPending();render();$('status').textContent='色と縦横の条件を手がかりに推理しよう。'}
+function fresh(){let p=generate();solution=p.sol;regions=p.regs;state=Array.from({length:S},()=>Array(S).fill(0));lives=3;ended=false;cleared=false;clearPending();render();$('status').textContent='各色・各行・各列に1匹ずつ。隣り合わない条件から推理しよう。'}
 function clearPending(){if(pending!==null)clearTimeout(pending);pending=null}
 function count(){let n=0;state.forEach((row,r)=>row.forEach((v,c)=>{if(v===1)n++}));return n}
 function render(){let b=$('board');b.innerHTML='';b.classList.toggle('ended',ended);for(let r=0;r<S;r++)for(let c=0;c<S;c++){let d=document.createElement('div');d.className='fc-cell';d.style.backgroundColor=colors[regions[r][c]];d.dataset.r=r;d.dataset.c=c;let v=state[r][c];if(v===1){d.textContent='🦀';d.classList.add('found')}if(ended&&solution[r][c]){d.textContent='🦀';d.classList.add('found')}if(v===2){let x=document.createElement('span');x.className='mark';x.textContent='×';d.append(x)}if(wrongCell&&wrongCell.r===r&&wrongCell.c===c)d.classList.add('wrong');d.addEventListener('pointerdown',e=>{if(ended)return;e.preventDefault();down={r,c,x:e.clientX,y:e.clientY};moved=false;dragging=false});b.append(d)}$('remaining').textContent=8-count();$('lives').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives)}
