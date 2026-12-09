@@ -111,11 +111,16 @@ function generate(){
         if(!opts.length)return false;
       }
       if(!forced.size)return false;
-      for(const [r,c] of forced){
-        if(placed[r]!==-1||usedCols.has(c)||usedRegions.has(regs[r][c]))return false;
+      const batch=[...forced.entries()].map(([r,c])=>({r,c,id:regs[r][c]}));
+      for(let i=0;i<batch.length;i++)for(let j=i+1;j<batch.length;j++){
+        const a=batch[i],b=batch[j];
+        if(a.c===b.c||a.id===b.id||(Math.abs(a.r-b.r)<=1&&Math.abs(a.c-b.c)<=1))return false;
+      }
+      for(const {r,c,id} of batch){
+        if(placed[r]!==-1||usedCols.has(c)||usedRegions.has(id))return false;
         for(let pr=0;pr<S;pr++)if(placed[pr]!==-1&&Math.abs(pr-r)<=1&&Math.abs(placed[pr]-c)<=1)return false;
       }
-      for(const [r,c] of forced){placed[r]=c;usedCols.add(c);usedRegions.add(regs[r][c])}
+      for(const {r,c,id} of batch){placed[r]=c;usedCols.add(c);usedRegions.add(id)}
       if(placed.every(c=>c!==-1))return true;
     }
     return false;
