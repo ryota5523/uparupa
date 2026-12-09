@@ -81,6 +81,45 @@ function generate(){
     }
     dfs(0);return {count,first};
   }
+  function solveByLogic(regs){
+    const placed=Array(S).fill(-1);
+    const usedCols=new Set(),usedRegions=new Set();
+    for(let round=0;round< S*3;round++){
+      const candidates=Array.from({length:S},()=>[]);
+      for(let r=0;r<S;r++){
+        if(placed[r]!==-1)continue;
+        for(let c=0;c<S;c++){
+          const id=regs[r][c];
+          if(usedCols.has(c)||usedRegions.has(id))continue;
+          let blocked=false;
+          for(let pr=0;pr<S;pr++)if(placed[pr]!==-1&&Math.abs(pr-r)<=1&&Math.abs(placed[pr]-c)<=1){blocked=true;break}
+          if(!blocked)candidates[r].push(c);
+        }
+        if(!candidates[r].length)return false;
+      }
+      const forced=new Map();
+      const add=(r,c)=>{if(forced.has(r)&&forced.get(r)!==c)return false;forced.set(r,c);return true};
+      for(let r=0;r<S;r++)if(placed[r]===-1&&candidates[r].length===1)if(!add(r,candidates[r][0]))return false;
+      for(let c=0;c<S;c++)if(!usedCols.has(c)){
+        const opts=[];for(let r=0;r<S;r++)if(placed[r]===-1&&candidates[r].includes(c))opts.push(r);
+        if(opts.length===1&&!add(opts[0],c))return false;
+        if(!opts.length)return false;
+      }
+      for(const id of REGION_IDS)if(!usedRegions.has(id)){
+        const opts=[];for(let r=0;r<S;r++)if(placed[r]===-1)for(const c of candidates[r])if(regs[r][c]===id)opts.push([r,c]);
+        if(opts.length===1&&!add(opts[0][0],opts[0][1]))return false;
+        if(!opts.length)return false;
+      }
+      if(!forced.size)return false;
+      for(const [r,c] of forced){
+        if(placed[r]!==-1||usedCols.has(c)||usedRegions.has(regs[r][c]))return false;
+        for(let pr=0;pr<S;pr++)if(placed[pr]!==-1&&Math.abs(pr-r)<=1&&Math.abs(placed[pr]-c)<=1)return false;
+      }
+      for(const [r,c] of forced){placed[r]=c;usedCols.add(c);usedRegions.add(regs[r][c])}
+      if(placed.every(c=>c!==-1))return true;
+    }
+    return false;
+  }
   function hasStarterClues(regs){
     let blocks=0;
     for(let r=0;r<S-1;r++)for(let c=0;c<S-1;c++){
@@ -96,7 +135,7 @@ function generate(){
     if(!regs)continue;
     if(!fallback)fallback={sol,regs};
     const check=countSolutions(regs);
-    if(check.count!==1)continue;
+    if(check.count!==1||!solveByLogic(regs))continue;
     if(!unique)unique={sol,regs};
     if(hasStarterClues(regs))return {sol,regs};
   }
@@ -104,12 +143,12 @@ function generate(){
   // 最終保険も必ず一意解の盤面だけを採用する
   for(let attempt=0;attempt<400;attempt++){
     const {sol,coords}=makeTargets(),regs=makeRegions(coords);
-    if(regs&&countSolutions(regs).count===1)return {sol,regs};
+    if(regs&&countSolutions(regs).count===1&&solveByLogic(regs))return {sol,regs};
   }
   if(unique)return unique;
-  if(fallback)return fallback;
-  for(let attempt=0;attempt<200;attempt++){const {sol,coords}=makeTargets(),regs=makeRegions(coords);if(regs)return {sol,regs};}
-  throw new Error('盤面を生成できませんでした。もう一度お試しください。');
+  if(fallback&&solveByLogic(fallback.regs))return fallback;
+  for(let attempt=0;attempt<200;attempt++){const {sol,coords}=makeTargets(),regs=makeRegions(coords);if(regs&&solveByLogic(regs))return {sol,regs};}
+  throw new Error('推理だけで解ける盤面を準備できませんでした。もう一度お試しください。');
 }
 function fresh(){let p;try{p=generate()}catch(e){$('status').textContent='盤面の準備に失敗しました。新しい盤面を押してね。';console.error(e);return}solution=p.sol;regions=p.regs;state=Array.from({length:S},()=>Array(S).fill(0));lives=3;ended=false;cleared=false;clearPending();render();$('status').textContent='各色・各行・各列に1匹ずつ。隣り合わない条件から推理しよう。'}
 function clearPending(){if(pending!==null)clearTimeout(pending);pending=null}
