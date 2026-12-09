@@ -91,7 +91,7 @@ function generate(){
     return REGION_IDS.filter(id=>regs.flat().filter(x=>x===id).length<=3).length>=2;
   }
   let unique=null;
-  for(let attempt=0;attempt<1000;attempt++){
+  for(let attempt=0;attempt<800;attempt++){
     const {sol,coords}=makeTargets(),regs=makeRegions(coords);
     if(!regs)continue;
     const check=countSolutions(regs);
@@ -101,16 +101,16 @@ function generate(){
   }
   if(unique)return unique;
   // 最終保険も必ず一意解の盤面だけを採用する
-  for(let attempt=0;attempt<5000;attempt++){
+  for(let attempt=0;attempt<400;attempt++){
     const {sol,coords}=makeTargets(),regs=makeRegions(coords);
     if(regs&&countSolutions(regs).count===1)return {sol,regs};
   }
-  throw new Error('一意に解ける盤面を生成できませんでした');
+  if(unique)return unique; throw new Error('盤面を生成できませんでした。もう一度お試しください。');
 }
-function fresh(){let p=generate();solution=p.sol;regions=p.regs;state=Array.from({length:S},()=>Array(S).fill(0));lives=3;ended=false;cleared=false;clearPending();render();$('status').textContent='各色・各行・各列に1匹ずつ。隣り合わない条件から推理しよう。'}
+function fresh(){let p;try{p=generate()}catch(e){$('status').textContent='盤面の準備に失敗しました。新しい盤面を押してね。';console.error(e);return}solution=p.sol;regions=p.regs;state=Array.from({length:S},()=>Array(S).fill(0));lives=3;ended=false;cleared=false;clearPending();render();$('status').textContent='各色・各行・各列に1匹ずつ。隣り合わない条件から推理しよう。'}
 function clearPending(){if(pending!==null)clearTimeout(pending);pending=null}
 function count(){let n=0;state.forEach((row,r)=>row.forEach((v,c)=>{if(v===1)n++}));return n}
-function render(){let b=$('board');b.innerHTML='';b.classList.toggle('ended',ended);for(let r=0;r<S;r++)for(let c=0;c<S;c++){let d=document.createElement('div');d.className='fc-cell';d.style.backgroundColor=colors[regions[r][c]];d.dataset.r=r;d.dataset.c=c;let v=state[r][c];if(v===1){d.textContent='🦀';d.classList.add('found')}if(ended&&solution[r][c]){d.textContent='🦀';d.classList.add('found')}if(v===2){let x=document.createElement('span');x.className='mark';x.textContent='×';d.append(x)}if(wrongCell&&wrongCell.r===r&&wrongCell.c===c)d.classList.add('wrong');d.addEventListener('pointerdown',e=>{if(ended)return;e.preventDefault();down={r,c,x:e.clientX,y:e.clientY};moved=false;dragging=false});b.append(d)}$('remaining').textContent=8-count();$('lives').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives)}
+function render(){let b=$('board');b.innerHTML='';b.classList.toggle('ended',ended);for(let r=0;r<S;r++)for(let c=0;c<S;c++){let d=document.createElement('div');d.className='fc-cell';d.style.backgroundColor=colors[['R','O','Y','L','G','C','B','V'].indexOf(regions[r][c])]||'#ddd';d.dataset.r=r;d.dataset.c=c;let v=state[r][c];if(v===1){d.textContent='🦀';d.classList.add('found')}if(ended&&solution[r][c]){d.textContent='🦀';d.classList.add('found')}if(v===2){let x=document.createElement('span');x.className='mark';x.textContent='×';d.append(x)}if(wrongCell&&wrongCell.r===r&&wrongCell.c===c)d.classList.add('wrong');d.addEventListener('pointerdown',e=>{if(ended)return;e.preventDefault();down={r,c,x:e.clientX,y:e.clientY};moved=false;dragging=false});b.append(d)}$('remaining').textContent=8-count();$('lives').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives)}
 let wrongCell=null;
 function toggleCrab(r,c){if(ended)return;if(solution[r][c]){state[r][c]=1;wrongCell=null;if(count()===8){ended=true;cleared=true;$('resultTitle').textContent='クリア！';$('resultText').textContent='8匹すべてのカニを見つけたよ！';$('result').classList.add('open')}}else{lives--;wrongCell={r,c};if(lives<=0){ended=true;$('resultTitle').textContent='ゲームオーバー';$('resultText').textContent='隠れていたカニの場所を確認して、もう一度挑戦しよう！';$('result').classList.add('open')}}render();if(!ended)$('status').textContent=solution[r][c]?'カニ発見！🦀':'そこにはいないみたい…';}
 function toggleX(r,c){if(ended||state[r][c]===1)return;state[r][c]=state[r][c]===2?0:2;render()}
