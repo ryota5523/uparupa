@@ -1,124 +1,33 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e60012">
-<title>クラブドク｜大野愛実 ファンサイト</title>
-<link rel="stylesheet" href="style.css?v=shared-20261209">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e60012"><title>カニを探せ｜大野愛実 ファンサイト</title><link rel="stylesheet" href="style.css?v=shared-20261209">
 <style>
-body{overscroll-behavior:none}
-.crab-game{max-width:520px;margin:0 auto;padding:0 0 18px}
-.game-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
-.game-head h2{margin:0;font-size:1.12rem}
-.game-head h2:before{display:none}
-.score-box{text-align:right;font-size:.72rem;color:var(--sub);line-height:1.35}
-.score-box strong{display:block;color:var(--accent);font-size:1.4rem;font-variant-numeric:tabular-nums}
-.game-note{text-align:center;color:var(--sub);font-size:.78rem;margin:4px 0 12px}
-.board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;width:min(100%,440px);aspect-ratio:1;margin:0 auto;padding:4px;background:#f5e8e5;border-radius:8px;touch-action:manipulation}
-.cell{display:grid;place-items:center;min-width:0;min-height:0;background:#fff;border-radius:3px;font-size:clamp(13px,4vw,22px);line-height:1;user-select:none}
-.cell:nth-child(3n){margin-right:2px}
-.cell:nth-child(9n){margin-right:0}
-.cell:nth-child(n+19):nth-child(-n+27),.cell:nth-child(n+46):nth-child(-n+54){margin-bottom:2px}
-.cell.filled{background:#fff0ee}
-.cell.preview{background:#ffd7d2;outline:1px solid #e60012}
-.cell.invalid{background:#ffe5e5}
-.pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 10px}
-.piece{min-height:86px;border:1px solid var(--line);border-radius:8px;background:#fff;display:grid;place-items:center;padding:7px;touch-action:manipulation;transition:transform .12s,background .12s,border-color .12s}
-.piece:active{transform:scale(.96)}
-.piece.selected{border:2px solid var(--accent);background:#fff5f4}
-.piece.used{opacity:.25;pointer-events:none}
-.piece-grid{display:grid;gap:3px;align-content:center;justify-content:center}
-.piece-cell{width:clamp(16px,4.7vw,23px);height:clamp(16px,4.7vw,23px);display:grid;place-items:center;font-size:clamp(15px,4.4vw,21px);line-height:1}
-.piece-cell.empty{visibility:hidden}
-.game-actions{display:flex;justify-content:center;gap:10px;margin-top:10px}
-.game-actions button,.modal button{border:0;border-radius:8px;padding:10px 18px;background:#e60012;color:#fff;font:inherit;font-weight:700;cursor:pointer}
-.game-actions .sub-button{background:#f5e8e5;color:#4a241d}
-.game-actions button:active,.modal button:active{transform:scale(.97);filter:brightness(.95)}
-.game-status{text-align:center;min-height:1.6em;color:var(--sub);font-size:.78rem;margin:7px 0}
-.modal{position:fixed;inset:0;z-index:50;background:#241311a8;display:none;align-items:center;justify-content:center;padding:20px}
-.modal.open{display:flex}
-.modal-panel{width:min(100%,340px);padding:24px 20px;background:#fff;border-radius:10px;text-align:center}
-.modal-panel h2{display:block;margin:0 0 8px;font-size:1.35rem}
-.modal-panel h2:before{display:none}
-.modal-panel p{font-size:.88rem;color:var(--sub);margin:0 0 18px}
-.modal-panel .result-score{font-size:2rem;color:var(--accent);font-weight:900;margin:5px 0 16px}
-@media(max-height:740px){.crab-game{padding-bottom:4px}.game-head{margin:4px 0}.game-note{margin:0 0 6px}.pieces{margin:8px 0 5px}.piece{min-height:68px}.game-status{margin:2px 0}}
-</style>
-</head>
-<body>
-<div class="appbar"><a href="index.html"><img src="logo.png" alt="" class="logo"><span><b>MANAMI</b><small>大野愛実 ファンサイト（非公式）</small></span></a></div>
-<div class="wrap">
-<header><span class="badge">PUZZLE GAME</span><h1>クラブドク</h1><p class="kana">カニをならべて、そろえてね！</p></header>
-<nav>
-<a href="index.html"><i class="ms">home</i>Home</a><a href="profile.html"><i class="ms">person</i>Profile</a><a href="schedule.html"><i class="ms">calendar_month</i>Schedule</a><a href="news.html"><i class="ms">newspaper</i>News</a><a href="works.html"><i class="ms">movie</i>Works</a><a href="blog.html"><i class="ms">edit_note</i>Blog</a>
-</nav>
-<main class="crab-game">
-<div class="game-head"><h2>🦀 クラブドク</h2><div class="score-box">SCORE<strong id="score">0</strong></div></div>
-<p class="game-note">ブロックを置いて、縦・横・3×3をそろえよう！</p>
-<div class="board" id="board" role="grid" aria-label="9×9ゲーム盤"></div>
-<div class="pieces" id="pieces" aria-label="置くブロック"></div>
-<p class="game-status" id="status" aria-live="polite">ブロックを選んで、盤面の置きたい場所をタップ！</p>
-<div class="game-actions"><button class="sub-button" id="help">あそびかた</button><button id="restart">最初から</button></div>
-</main>
-</div>
-<div class="modal open" id="start-modal"><div class="modal-panel"><h2>🦀 クラブドク</h2><p>カニブロックを置いて、たて・よこ・3×3のマスをそろえよう！<br>一度にたくさん消すと高得点！</p><button id="start">ゲームスタート</button></div></div>
-<div class="modal" id="end-modal"><div class="modal-panel"><h2>ゲーム終了！</h2><p>置ける場所がなくなっちゃった…</p><div class="result-score" id="final-score">0</div><button id="again">もう一度あそぶ</button></div></div>
-<div class="modal" id="help-modal"><div class="modal-panel"><h2>あそびかた</h2><p>① 下のカニブロックを選ぶ<br>② 盤面の置きたい場所をタップ<br>③ 縦・横の列、または3×3を全部埋めると消えるよ<br>④ 3つのブロックを使い切ると新しいブロックが登場！</p><button data-close="help-modal">わかった！</button></div></div>
+.find-crab{max-width:480px;margin:0 auto}.fc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.fc-title{font-weight:800}.fc-stats{display:flex;gap:7px;justify-content:center;margin:8px 0}.fc-pill{background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:.78rem;font-weight:800}.fc-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0;padding:8px;background:#fff7f7;border-radius:6px;text-align:center;font-size:.66rem;font-weight:700}.fc-rule{display:flex;align-items:center;justify-content:center;gap:5px}.fc-rule+.fc-rule{border-left:1px solid var(--line)}.mini{display:grid;grid-template-columns:repeat(3,6px);gap:1px;padding:2px;background:#c9b7ad}.mini i{width:6px;height:6px;background:#fff}.mini i.h{background:#e60012}.fc-board-wrap{padding:6px;background:#fff;border-radius:8px}.fc-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;aspect-ratio:1;touch-action:none;user-select:none}.fc-cell{position:relative;display:grid;place-items:center;min-width:0;min-height:0;border-radius:4px;box-shadow:inset 0 -2px #0002,0 1px 2px #0001;font-size:clamp(18px,5.2vw,27px);line-height:1;touch-action:none;user-select:none}.fc-cell .mark{position:absolute;color:white;font-size:clamp(20px,6vw,30px);font-weight:900;text-shadow:0 1px 3px #333;pointer-events:none}.fc-cell.wrong{outline:3px solid #e60012;animation:fcshake .28s}.fc-cell.found{background-image:linear-gradient(#ffffff38,#ffffff38)}.fc-cell.found:after{content:"";position:absolute;inset:2px;border:2px dashed white;border-radius:4px;pointer-events:none}@keyframes fcshake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}.fc-status{margin:9px 0;padding:10px;border-radius:6px;background:#fff;text-align:center;font-size:.8rem;font-weight:700;min-height:42px}.fc-actions{display:flex;justify-content:center;gap:8px}.fc-actions button,.fc-modal button{border:0;border-radius:8px;padding:10px 15px;background:#e60012;color:white;font:inherit;font-size:.84rem;font-weight:800}.fc-actions .secondary,.fc-modal .secondary{background:#f5e8e5;color:#4a241d}.fc-modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;background:#241311a8}.fc-modal.open{display:flex}.fc-modal-box{width:min(100%,340px);padding:20px;background:white;border-radius:10px;text-align:center}.fc-modal-box h2{display:block;margin:0 0 10px}.fc-modal-box h2:before{display:none}.fc-modal-box p{font-size:.86rem;color:var(--sub);line-height:1.7}.fc-modal-box button{width:100%;margin-top:6px}.fc-actions button:active,.fc-modal button:active{transform:scale(.97)}@media(max-height:740px){.fc-rules{margin:5px 0;padding:5px}.fc-stats{margin:4px}.fc-status{margin:5px 0;padding:7px}}
+</style></head><body><div class="appbar"><a href="index.html"><img src="logo.png" alt="" class="logo"><span><b>MANAMI</b><small>大野愛実 ファンサイト（非公式）</small></span></a></div><div class="wrap"><header><span class="badge">PUZZLE GAME</span><h1>カニを探せ</h1><p class="kana">隠れたカニを見つけよう！</p></header><nav><a href="index.html"><i class="ms">home</i>Home</a><a href="profile.html"><i class="ms">person</i>Profile</a><a href="schedule.html"><i class="ms">calendar_month</i>Schedule</a><a href="news.html"><i class="ms">newspaper</i>News</a><a href="works.html"><i class="ms">movie</i>Works</a><a href="blog.html"><i class="ms">edit_note</i>Blog</a></nav>
+<main class="find-crab"><div class="fc-top"><button class="fc-actions secondary" id="retry" style="padding:7px 11px">↻ やり直す</button><strong class="fc-title">🦀 カニ探し</strong><button class="fc-actions secondary" id="menu" style="padding:7px 11px">⚙ ルール</button></div>
+<div class="fc-stats"><div class="fc-pill">残りのカニ <b id="remaining">8</b> 匹</div><div class="fc-pill">ライフ <b id="lives">❤️❤️❤️</b></div></div>
+<div class="fc-rules"><div class="fc-rule"><span class="mini"><i class="h"></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i></span>各色に1匹</div><div class="fc-rule"><span class="mini"><i class="h"></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i></span>縦横に1匹ずつ</div><div class="fc-rule"><span class="mini"><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i></span>隣り合わない</div></div>
+<div class="fc-board-wrap"><div class="fc-board" id="board" aria-label="8×8のカニ探し盤面"></div></div><div class="fc-status" id="status" aria-live="polite">カニがいるマスはダブルタップ！いないマスはタップで×をつけよう。</div><div class="fc-actions"><button class="secondary" id="new">新しい盤面</button></div></main></div>
+<div class="fc-modal open" id="intro"><div class="fc-modal-box"><h2>🦀 カニを探せ</h2><p>8匹のカニが色分けされたマスに隠れているよ。各色・各行・各列に1匹ずつ、カニ同士は斜めも含めて隣り合わないよ。<br><br>カニがいると思ったマスはダブルタップ。いないと思ったマスはタップ、またはなぞって×をつけよう。間違いは3回まで！</p><button id="start">ゲームスタート</button></div></div>
+<div class="fc-modal" id="result"><div class="fc-modal-box"><h2 id="resultTitle">クリア！</h2><p id="resultText"></p><button id="next">もう一度あそぶ</button></div></div>
+<div class="fc-modal" id="help"><div class="fc-modal-box"><h2>遊び方</h2><p>・カニがいるマスをダブルタップ<br>・カニがいないマスを1回タップで×印<br>・ドラッグするとなぞったマスに×印<br>・各色、縦1列、横1列にカニは1匹ずつ<br>・カニ同士は斜めも含めて隣接しない<br>・間違いは3回まで！</p><button id="closeHelp">閉じる</button></div></div>
 <script>
-(()=>{
-const N=9,boardEl=document.getElementById('board'),piecesEl=document.getElementById('pieces');
-const shapes=[[[0,0]],[[0,0],[0,1]],[[0,0],[1,0]],[[0,0],[0,1],[1,0]],[[0,0],[0,1],[1,1]],[[0,0],[1,0],[2,0]],[[0,0],[0,1],[0,2]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[1,0],[2,0],[2,1]],[[0,0],[0,1],[0,2],[1,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,1],[1,0],[1,1],[1,2]],[[0,0],[0,1],[0,2],[1,0],[1,1]]];
-let grid,score,hand,selected,started;
-const el=id=>document.getElementById(id);
-function randShape(){return shapes[Math.floor(Math.random()*shapes.length)].map(p=>p.slice())}
-function newHand(){hand=[randShape(),randShape(),randShape()];selected=null;renderPieces()}
-function renderBoard(preview=null){
- boardEl.innerHTML='';
- for(let r=0;r<N;r++)for(let c=0;c<N;c++){
-  const d=document.createElement('div');d.className='cell'+(grid[r][c]?' filled':'');
-  if(preview&&preview.cells.some(([y,x])=>y===r&&x===c))d.classList.add('preview');
-  d.textContent=grid[r][c]?'🦀':'';d.setAttribute('role','gridcell');d.addEventListener('click',()=>placeAt(r,c));boardEl.appendChild(d);
- }
-}
-function renderPieces(){
- piecesEl.innerHTML='';
- hand.forEach((shape,i)=>{
-  const b=document.createElement('button');b.className='piece'+(!shape?' used':'')+(selected===i?' selected':'');b.type='button';b.disabled=!shape;
-  if(shape){const maxY=Math.max(...shape.map(p=>p[0]))+1,maxX=Math.max(...shape.map(p=>p[1]))+1,g=document.createElement('div');g.className='piece-grid';g.style.gridTemplateColumns='repeat('+maxX+',auto)';
-   for(let y=0;y<maxY;y++)for(let x=0;x<maxX;x++){const q=document.createElement('span');q.className='piece-cell'+(shape.some(p=>p[0]===y&&p[1]===x)?'':' empty');q.textContent='🦀';g.appendChild(q)}b.appendChild(g);b.addEventListener('click',()=>{selected=i;el('status').textContent='盤面の置きたい場所をタップ！';renderPieces()});
-  }piecesEl.appendChild(b);
- });
-}
-function canPlace(shape,r,c){return shape.every(([y,x])=>r+y<N&&c+x<N&&!grid[r+y][c+x])}
-function placeAt(r,c){
- if(!started||selected===null||!hand[selected])return;
- const shape=hand[selected];if(!canPlace(shape,r,c)){el('status').textContent='そこには置けないよ！';return}
- shape.forEach(([y,x])=>grid[r+y][c+x]=1);hand[selected]=null;selected=null;
- let cleared=0,rows=[],cols=[],boxes=[];
- for(let i=0;i<N;i++){if(grid[i].every(Boolean))rows.push(i);if(grid.every(row=>row[i]))cols.push(i)}
- for(let br=0;br<3;br++)for(let bc=0;bc<3;bc++){let full=true;for(let y=0;y<3;y++)for(let x=0;x<3;x++)if(!grid[br*3+y][bc*3+x])full=false;if(full)boxes.push([br,bc])}
- rows.forEach(r=>{grid[r].fill(0);cleared+=9});
- cols.forEach(c=>{for(let y=0;y<N;y++)grid[y][c]=0;cleared+=9});
- boxes.forEach(([br,bc])=>{for(let y=0;y<3;y++)for(let x=0;x<3;x++)grid[br*3+y][bc*3+x]=0;cleared+=9});
- score+=shape.length+cleared+(cleared?Math.max(0,(rows.length+cols.length+boxes.length-1))*5:0);
- el('score').textContent=score;renderBoard();
- el('status').textContent=cleared?'そろった！ '+(cleared/9)+'ライン消去！🦀':'いい感じ！次のブロックを置こう';
- if(hand.every(x=>!x))newHand();
- if(!hand.some(s=>s&&hasAnyPlacement(s)))endGame();
- else renderPieces();
-}
-function hasAnyPlacement(s){for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(canPlace(s,r,c))return true;return false}
-function endGame(){started=false;el('final-score').textContent=score+' 点';el('end-modal').classList.add('open')}
-function reset(){grid=Array.from({length:N},()=>Array(N).fill(0));score=0;el('score').textContent='0';started=true;newHand();renderBoard();el('status').textContent='ブロックを選んで、盤面の置きたい場所をタップ！'}
-el('start').addEventListener('click',()=>{el('start-modal').classList.remove('open');reset()});
-el('restart').addEventListener('click',()=>{el('end-modal').classList.remove('open');reset()});
-el('again').addEventListener('click',()=>{el('end-modal').classList.remove('open');reset()});
-el('help').addEventListener('click',()=>el('help-modal').classList.add('open'));
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>el(b.dataset.close).classList.remove('open')));
-reset();started=false;
+(()=>{const S=8,colors=['#ef5350','#ff9800','#fdd835','#9ccc65','#26a69a','#29b6f6','#5c6bc0','#ab47bc'];let solution,regions,state,lives,ended,cleared,pending=null,lastTap=0,lastKey='',dragging=false,dragVal=2,dragged=new Set(),down=null,moved=false;
+const $=id=>document.getElementById(id),shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function generate(){let cols=Array(S).fill(-1),used=Array(S).fill(false),sol=Array.from({length:S},()=>Array(S).fill(false));function dfs(r){if(r===S)return true;for(const c of shuffle([...Array(S).keys()])){if(used[c]||(r&&Math.abs(cols[r-1]-c)<=1))continue;cols[r]=c;used[c]=true;if(dfs(r+1))return true;used[c]=false;cols[r]=-1}return false}dfs(0);cols.forEach((c,r)=>sol[r][c]=true);let regs=Array.from({length:S},()=>Array(S).fill(-1));const ids=shuffle([...Array(S).keys()]);cols.forEach((c,r)=>regs[r][c]=ids[r]);let dirs=[[1,0],[-1,0],[0,1],[0,-1]],left=56,guard=0;while(left&&guard++<5000){let reg=shuffle(ids).find(k=>{for(let r=0;r<S;r++)for(let c=0;c<S;c++)if(regs[r][c]===k)for(let[dR,dC]of dirs){let y=r+dR,x=c+dC;if(y>=0&&y<S&&x>=0&&x<S&&regs[y][x]===-1)return true}return false});if(reg===undefined)break;let opts=[];for(let r=0;r<S;r++)for(let c=0;c<S;c++)if(regs[r][c]===reg)for(let[dR,dC]of shuffle(dirs)){let y=r+dR,x=c+dC;if(y>=0&&y<S&&x>=0&&x<S&&regs[y][x]===-1&&!sol[y][x])opts.push([y,x])}if(opts.length){let[y,x]=opts[Math.random()*opts.length|0];regs[y][x]=reg;left--}else break}for(let r=0;r<S;r++)for(let c=0;c<S;c++)if(regs[r][c]<0)regs[r][c]=ids[(r+c)%S];return{sol,regs}}
+function fresh(){let p=generate();solution=p.sol;regions=p.regs;state=Array.from({length:S},()=>Array(S).fill(0));lives=3;ended=false;cleared=false;clearPending();render();$('status').textContent='カニがいるマスはダブルタップ！いないマスはタップで×をつけよう。'}
+function clearPending(){if(pending!==null)clearTimeout(pending);pending=null}
+function count(){let n=0;state.forEach((row,r)=>row.forEach((v,c)=>{if(v===1)n++}));return n}
+function render(){let b=$('board');b.innerHTML='';b.classList.toggle('ended',ended);for(let r=0;r<S;r++)for(let c=0;c<S;c++){let d=document.createElement('div');d.className='fc-cell';d.style.backgroundColor=colors[regions[r][c]];d.dataset.r=r;d.dataset.c=c;let v=state[r][c];if(v===1){d.textContent='🦀';d.classList.add('found')}else if(v===2){let x=document.createElement('span');x.className='mark';x.textContent='×';d.append(x)}else if(ended&&solution[r][c]){d.textContent='🦀';d.classList.add('found')}if(wrongCell&&wrongCell.r===r&&wrongCell.c===c)d.classList.add('wrong');d.addEventListener('pointerdown',e=>{if(ended)return;e.preventDefault();down={r,c,x:e.clientX,y:e.clientY};moved=false;dragging=false});b.append(d)}$('remaining').textContent=8-count();$('lives').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives)}
+let wrongCell=null;
+function toggleCrab(r,c){if(ended)return;if(solution[r][c]){state[r][c]=1;wrongCell=null;if(count()===8){ended=true;cleared=true;$('resultTitle').textContent='クリア！';$('resultText').textContent='8匹すべてのカニを見つけたよ！';$('result').classList.add('open')}}else{lives--;wrongCell={r,c};if(lives<=0){ended=true;$('resultTitle').textContent='ゲームオーバー';$('resultText').textContent='隠れていたカニの場所を確認して、もう一度挑戦しよう！';$('result').classList.add('open')}}render();if(!ended)$('status').textContent=solution[r][c]?'カニ発見！🦀':'そこにはいないみたい…';}
+function toggleX(r,c){if(ended||state[r][c]===1)return;state[r][c]=state[r][c]===2?0:2;render()}
+function tap(r,c){let now=performance.now(),key=r+','+c;if(pending!==null&&lastKey===key&&now-lastTap<=260){clearPending();lastTap=0;lastKey='';toggleCrab(r,c);return}clearPending();lastTap=now;lastKey=key;pending=setTimeout(()=>{pending=null;toggleX(r,c)},260)}
+function mark(r,c,v){if(ended||state[r][c]===1)return;state[r][c]=v;render()}
+document.addEventListener('pointermove',e=>{if(!down||ended)return;let dx=e.clientX-down.x,dy=e.clientY-down.y;if(!moved&&dx*dx+dy*dy>64){moved=true;clearPending();dragging=true;dragVal=state[down.r][down.c]===2?0:2;dragged.clear();mark(down.r,down.c,dragVal)}if(dragging){let el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.fc-cell');if(el){let r=+el.dataset.r,c=+el.dataset.c,k=r+','+c;if(!dragged.has(k)){dragged.add(k);mark(r,c,dragVal)}}}});
+function finish(){if(!down)return;let p=down;down=null;if(!moved)tap(p.r,p.c);dragging=false;dragged.clear()}
+document.addEventListener('pointerup',finish);document.addEventListener('pointercancel',finish);
+$('start').onclick=()=>$('intro').classList.remove('open');$('new').onclick=fresh;$('retry').onclick=fresh;$('next').onclick=()=>{$('result').classList.remove('open');fresh()};$('menu').onclick=()=>$('help').classList.add('open');$('closeHelp').onclick=()=>$('help').classList.remove('open');
+document.addEventListener('click',e=>{let a=e.target.closest('nav a');if(a){let current=location.pathname.split('/').pop();if(a.getAttribute('href').split('/').pop()===current){e.preventDefault();return}}});
+fresh();$('intro').classList.add('open');
 })();
-</script>
-<script id="manami-nav-active">(()=>{const current=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('nav a[href]').forEach(a=>{const target=new URL(a.getAttribute('href'),location.href).pathname.split('/').pop();if(target===current){a.classList.add('on');a.setAttribute('aria-current','page')}else{a.classList.remove('on');a.removeAttribute('aria-current')}})})();</script>
-<script src="egg.js" defer></script>
-</body></html>
+</script><script id="manami-nav-active">(()=>{const current=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('nav a[href]').forEach(a=>{const target=new URL(a.getAttribute('href'),location.href).pathname.split('/').pop();if(target===current){a.classList.add('on');a.setAttribute('aria-current','page')}else{a.classList.remove('on');a.removeAttribute('aria-current')}})})();</script><script src="egg.js" defer></script></body></html>
