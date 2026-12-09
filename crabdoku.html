@@ -3,7 +3,7 @@
 <style>
 .find-crab{width:100%;max-width:480px;margin:0 auto;box-sizing:border-box}.fc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.fc-title{font-weight:800}.fc-stats{display:flex;gap:7px;justify-content:center;margin:8px 0}.fc-pill{background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:.78rem;font-weight:800}.fc-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0;padding:8px;background:#fff7f7;border-radius:6px;text-align:center;font-size:.66rem;font-weight:700}.fc-rule{display:flex;align-items:center;justify-content:center;gap:5px}.fc-rule+.fc-rule{border-left:1px solid var(--line)}.mini{display:grid;grid-template-columns:repeat(3,6px);gap:1px;padding:2px;background:#c9b7ad}.mini i{width:6px;height:6px;background:#fff}.mini i.h{background:#e60012}.fc-board-wrap{padding:6px;background:#fff;border-radius:8px}.fc-board{display:grid;width:min(100%,calc(100vw - 36px),480px);min-width:0;max-width:480px;margin:0 auto;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:3px;aspect-ratio:1;touch-action:none;user-select:none}.fc-cell{position:relative;display:grid;place-items:center;min-width:0;min-height:0;border-radius:4px;box-shadow:inset 0 -2px #0002,0 1px 2px #0001;font-size:clamp(18px,5.2vw,27px);line-height:1;touch-action:none;user-select:none}.fc-cell .crab{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(18px,5.2vw,27px);line-height:1;pointer-events:none}.fc-cell .mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}.fc-cell .x-svg{width:64%;height:64%;display:block;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.28))}.fc-cell .x-svg line{stroke:#fff;stroke-width:4.4;stroke-linecap:round}.fc-cell.wrong{outline:3px solid #e60012;animation:fcshake .28s}.fc-cell.found{background-image:linear-gradient(#ffffff38,#ffffff38)}.fc-cell.found:after{content:"";position:absolute;inset:2px;border:2px dashed white;border-radius:4px;pointer-events:none}@keyframes fcshake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}.fc-status{margin:9px 0;padding:10px;border-radius:6px;background:#fff;text-align:center;font-size:.8rem;font-weight:700;min-height:42px}.fc-actions{display:flex;justify-content:center;gap:8px}.fc-actions button,.fc-modal button{border:0;border-radius:8px;padding:10px 15px;background:#e60012;color:white;font:inherit;font-size:.84rem;font-weight:800}.fc-actions .secondary,.fc-modal .secondary{background:#f5e8e5;color:#4a241d}.fc-modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;background:#241311a8}.fc-modal.open{display:flex}.fc-modal-box{width:min(100%,340px);padding:20px;background:white;border-radius:10px;text-align:center}.fc-modal-box h2{display:block;margin:0 0 10px}.fc-modal-box h2:before{display:none}.fc-modal-box p{font-size:.86rem;color:var(--sub);line-height:1.7}.fc-modal-box button{width:100%;margin-top:6px}.fc-actions button:active,.fc-modal button:active{transform:scale(.97)}@media(max-height:740px){.wrap>header{display:none}.find-crab{max-width:420px}.fc-top{margin:4px 0}.fc-rules{margin:4px 0;padding:5px}.fc-stats{margin:4px}.fc-status{margin:4px 0;padding:6px;min-height:34px}.fc-board{width:min(100%,calc(100vw - 36px),480px)}.fc-board-wrap{padding:4px}.fc-cell{font-size:clamp(16px,4.5vw,23px)}}@media(max-width:380px){.fc-board{width:min(100%,calc(100vw - 36px),480px)}.fc-pill{padding:4px 7px;font-size:.72rem}.fc-rules{font-size:.6rem}}
 </style></head><body><div class="appbar"><a href="index.html"><img src="logo.png" alt="" class="logo"><span><b>MANAMI</b><small>大野愛実 ファンサイト（非公式）</small></span></a></div><div class="wrap"><header><span class="badge">PUZZLE GAME</span><h1>カニを探せ</h1><p class="kana">隠れたカニを見つけよう！</p></header><nav><a href="index.html"><i class="ms">home</i>Home</a><a href="profile.html"><i class="ms">person</i>Profile</a><a href="schedule.html"><i class="ms">calendar_month</i>Schedule</a><a href="news.html"><i class="ms">newspaper</i>News</a><a href="works.html"><i class="ms">movie</i>Works</a><a href="blog.html"><i class="ms">edit_note</i>Blog</a></nav>
-<main class="find-crab"><div class="fc-top"><button class="fc-actions secondary" id="retry" style="padding:7px 11px">↻ やり直す</button><strong class="fc-title">🦀 カニ探し</strong><button class="fc-actions secondary" id="menu" style="padding:7px 11px">⚙ ルール</button></div>
+<main class="find-crab"><div class="fc-top"><button class="fc-actions secondary" id="retry" style="padding:7px 11px">↻ やり直す</button><strong class="fc-title" id="level">🦀 カニ探し</strong><button class="fc-actions secondary" id="menu" style="padding:7px 11px">⚙ ルール</button></div>
 <div class="fc-stats"><div class="fc-pill">残りのカニ <b id="remaining">8</b> 匹</div><div class="fc-pill">ライフ <b id="lives">❤️❤️❤️</b></div></div>
 <div class="fc-rules"><div class="fc-rule"><span class="mini"><i class="h"></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i></span>各色に1匹</div><div class="fc-rule"><span class="mini"><i class="h"></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i></span>縦横に1匹ずつ</div><div class="fc-rule"><span class="mini"><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i></span>隣り合わない</div></div>
 <div class="fc-board-wrap"><div class="fc-board" id="board" aria-label="8×8のカニ探し盤面"></div></div><div class="fc-status" id="status" aria-live="polite">色分けされたマスを手がかりに、隠れた8匹を探そう！</div><div class="fc-actions"><button class="secondary" id="new">新しい盤面</button></div></main></div>
@@ -13,199 +13,13 @@
 <script>
 (()=>{const S=8,colors=['#ef5350','#ff9800','#fdd835','#9ccc65','#26a69a','#29b6f6','#5c6bc0','#ab47bc'];let solution,regions,state,lives,ended,cleared,pending=null,lastTap=0,lastKey='',dragging=false,dragVal=2,dragged=new Set(),down=null,moved=false;
 const $=id=>document.getElementById(id),shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function generate(){
-  const REGION_IDS=['R','O','Y','L','G','C','B','V'];
-  const dirs=[[-1,0],[1,0],[0,-1],[0,1]];
-  const adjacent=(r1,c1,r2,c2)=>Math.abs(r1-r2)<=1&&Math.abs(c1-c2)<=1;
-  function makeTargets(){
-    const cols=Array(S).fill(-1),used=Array(S).fill(false);
-    function dfs(r){
-      if(r===S)return true;
-      for(const c of shuffle([...Array(S).keys()])){
-        if(used[c]||(r>0&&Math.abs(cols[r-1]-c)<=1))continue;
-        cols[r]=c;used[c]=true;
-        if(dfs(r+1))return true;
-        used[c]=false;cols[r]=-1;
-      }
-      return false;
-    }
-    dfs(0);
-    const sol=Array.from({length:S},()=>Array(S).fill(false));
-    const coords=cols.map((c,r)=>({r,c}));
-    coords.forEach(({r,c})=>sol[r][c]=true);
-    return {sol,coords};
-  }
-  function makeRegions(coords){
-    const ids=shuffle(REGION_IDS),caps=shuffle([1,2,3,6,9,12,15,16]);
-    const grid=Array.from({length:S},()=>Array(S).fill(null)),counts={};
-    ids.forEach((id,i)=>{counts[id]=1;const p=coords[i];grid[p.r][p.c]=id});
-    let left=56,guard=0;
-    while(left>0&&guard++<1800){
-      const pool=shuffle(ids.filter(id=>counts[id]<caps[ids.indexOf(id)]));
-      let moved=false;
-      for(const id of pool){
-        const candidates=[];
-        for(let r=0;r<S;r++)for(let c=0;c<S;c++)if(grid[r][c]===id){
-          for(const [dr,dc] of shuffle(dirs)){
-            const y=r+dr,x=c+dc;
-            if(y<0||y>=S||x<0||x>=S||grid[y][x]!==null)continue;
-            if(coords.some(p=>p.r===y&&p.c===x))continue;
-            let same=0;
-            for(const [ar,ac] of dirs){const yy=y+ar,xx=x+ac;if(yy>=0&&yy<S&&xx>=0&&xx<S&&grid[yy][xx]===id)same++}
-            candidates.push({r:y,c:x,penalty:same>=2?1:0});
-          }
-        }
-        if(candidates.length){
-          const min=Math.min(...candidates.map(x=>x.penalty));
-          const choices=candidates.filter(x=>x.penalty===min),p=choices[Math.random()*choices.length|0];
-          grid[p.r][p.c]=id;counts[id]++;left--;moved=true;break;
-        }
-      }
-      if(!moved)return null;
-    }
-    return left===0?grid:null;
-  }
-  function countSolutions(regs){
-    const cols=Array(S).fill(-1),usedC=Array(S).fill(false),usedR=new Set();let count=0,first=null;
-    function dfs(r){
-      if(count>1)return;
-      if(r===S){count++;if(!first)first=cols.slice();return}
-      for(let c=0;c<S;c++){
-        const id=regs[r][c];if(usedC[c]||usedR.has(id))continue;
-        let near=false;for(let pr=0;pr<r;pr++)if(adjacent(pr,cols[pr],r,c)){near=true;break}
-        if(near)continue;
-        cols[r]=c;usedC[c]=true;usedR.add(id);dfs(r+1);
-        usedR.delete(id);usedC[c]=false;cols[r]=-1;
-        if(count>1)return;
-      }
-    }
-    dfs(0);return {count,first};
-  }
-  function solveByLogic(regGrid){
-    const b=Array.from({length:S},()=>Array(S).fill(0));
-    let solved=0,initialLocks=0;
-    const setX=(r,c)=>{if(b[r][c]===0){b[r][c]=2;return true}return false};
-    function confirm(r,c){
-      if(b[r][c]===2)return false;
-      if(b[r][c]!==1){b[r][c]=1;solved++}
-      for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
-        if(!dr&&!dc)continue;
-        const y=r+dr,x=c+dc;
-        if(y>=0&&y<S&&x>=0&&x<S){if(b[y][x]===1)return false;setX(y,x)}
-      }
-      for(let i=0;i<S;i++){
-        if(i!==c){if(b[r][i]===1)return false;setX(r,i)}
-        if(i!==r){if(b[i][c]===1)return false;setX(i,c)}
-      }
-      const id=regGrid[r][c];
-      for(let y=0;y<S;y++)for(let x=0;x<S;x++)if((y!==r||x!==c)&&regGrid[y][x]===id){if(b[y][x]===1)return false;setX(y,x)}
-      return true;
-    }
-    const groups=[];
-    for(let r=0;r<S;r++)groups.push(Array.from({length:S},(_,c)=>({r,c})));
-    for(let c=0;c<S;c++)groups.push(Array.from({length:S},(_,r)=>({r,c})));
-    for(const id of REGION_IDS){
-      const cells=[];for(let r=0;r<S;r++)for(let c=0;c<S;c++)if(regGrid[r][c]===id)cells.push({r,c});
-      groups.push(cells);
-    }
-    let changed=true,first=true,guard=0;
-    while(changed&&guard++<300){
-      changed=false;
-      for(const group of groups){
-        if(group.some(p=>b[p.r][p.c]===1))continue;
-        const open=group.filter(p=>b[p.r][p.c]===0);
-        if(!open.length)return {valid:false,solved};
-        if(open.length===1){
-          if(!confirm(open[0].r,open[0].c))return {valid:false,solved};
-          if(first)initialLocks++;
-          changed=true;
-        }
-      }
-      for(const id of REGION_IDS){
-        let has=false;const candidates=[];
-        for(let r=0;r<S;r++)for(let c=0;c<S;c++)if(regGrid[r][c]===id){
-          if(b[r][c]===1)has=true;else if(b[r][c]===0)candidates.push({r,c});
-        }
-        if(!has&&candidates.length>=2){
-          if(candidates.every(p=>p.r===candidates[0].r)){
-            const row=candidates[0].r;
-            for(let c=0;c<S;c++)if(regGrid[row][c]!==id&&setX(row,c)){if(first)initialLocks++;changed=true}
-          }
-          if(candidates.every(p=>p.c===candidates[0].c)){
-            const col=candidates[0].c;
-            for(let r=0;r<S;r++)if(regGrid[r][col]!==id&&setX(r,col)){if(first)initialLocks++;changed=true}
-          }
-        }
-      }
-      for(let r=0;r<S;r++){
-        let has=false;const candidates=[];
-        for(let c=0;c<S;c++){if(b[r][c]===1)has=true;else if(b[r][c]===0)candidates.push({r,c,reg:regGrid[r][c]})}
-        if(!has&&candidates.length>=2&&candidates.every(p=>p.reg===candidates[0].reg)){
-          const id=candidates[0].reg;
-          for(let rr=0;rr<S;rr++)if(rr!==r)for(let cc=0;cc<S;cc++)if(regGrid[rr][cc]===id&&setX(rr,cc))changed=true;
-        }
-      }
-      for(let c=0;c<S;c++){
-        let has=false;const candidates=[];
-        for(let r=0;r<S;r++){if(b[r][c]===1)has=true;else if(b[r][c]===0)candidates.push({r,c,reg:regGrid[r][c]})}
-        if(!has&&candidates.length>=2&&candidates.every(p=>p.reg===candidates[0].reg)){
-          const id=candidates[0].reg;
-          for(let rr=0;rr<S;rr++)for(let cc=0;cc<S;cc++)if(cc!==c&&regGrid[rr][cc]===id&&setX(rr,cc))changed=true;
-        }
-      }
-      if(!changed){
-        for(const group of groups){
-          if(group.some(p=>b[p.r][p.c]===1))continue;
-          const open=group.filter(p=>b[p.r][p.c]===0);
-          if(open.length===2){
-            const [a,z]=open;
-            for(let r=0;r<S;r++)for(let c=0;c<S;c++){
-              if(b[r][c]!==0)continue;
-              const adjA=Math.abs(a.r-r)<=1&&Math.abs(a.c-c)<=1;
-              const adjZ=Math.abs(z.r-r)<=1&&Math.abs(z.c-c)<=1;
-              if(adjA&&adjZ&&setX(r,c))changed=true;
-            }
-          }
-        }
-      }
-      first=false;
-    }
-    return {valid:solved===S,solved,initialLocks};
-  }
-  function hasStarterClues(regs){
-    let blocks=0;
-    for(let r=0;r<S-1;r++)for(let c=0;c<S-1;c++){
-      const id=regs[r][c];
-      if(regs[r][c+1]===id&&regs[r+1][c]===id&&regs[r+1][c+1]===id)blocks++;
-    }
-    if(blocks>2)return false;
-    return REGION_IDS.filter(id=>regs.flat().filter(x=>x===id).length<=3).length>=2;
-  }
-  let unique=null, fallback=null;
-  for(let attempt=0;attempt<800;attempt++){
-    const {sol,coords}=makeTargets(),regs=makeRegions(coords);
-    if(!regs)continue;
-    if(!fallback)fallback={sol,regs};
-    const check=countSolutions(regs);
-    const logic=solveByLogic(regs);if(check.count!==1||!logic.valid||logic.solved!==S||logic.initialLocks<2)continue;
-    if(!unique)unique={sol,regs};
-    if(hasStarterClues(regs))return {sol,regs};
-  }
-  if(unique)return unique;
-  // 最終保険も必ず一意解の盤面だけを採用する
-  for(let attempt=0;attempt<400;attempt++){
-    const {sol,coords}=makeTargets(),regs=makeRegions(coords);
-    if(regs&&countSolutions(regs).count===1){const logic=solveByLogic(regs);if(logic.valid&&logic.solved===S)return {sol,regs};}
-  }
-  if(unique)return unique;
-  if(fallback){const logic=solveByLogic(fallback.regs);if(logic.valid&&logic.solved===S)return fallback;}
-  for(let attempt=0;attempt<200;attempt++){const {sol,coords}=makeTargets(),regs=makeRegions(coords);if(regs){const logic=solveByLogic(regs);if(logic.valid&&logic.solved===S)return {sol,regs};}}
-  throw new Error('推理だけで解ける盤面を準備できませんでした。もう一度お試しください。');
-}
-function fresh(){let p;try{p=generate()}catch(e){$('status').textContent='盤面の準備に失敗しました。新しい盤面を押してね。';console.error(e);return}solution=p.sol;regions=p.regs;state=Array.from({length:S},()=>Array(S).fill(0));lives=3;ended=false;cleared=false;clearPending();render();$('status').textContent='各色・各行・各列に1匹ずつ。隣り合わない条件から推理しよう。'}
+const PUZZLES=[{"regions":[[0,5,6,5,4,5,6,2],[2,4,1,0,0,5,4,3],[4,4,5,0,2,2,2,0],[7,0,5,0,1,2,3,0],[5,4,6,7,6,0,5,6],[6,4,6,5,5,6,6,4],[4,6,4,6,3,6,7,0],[2,6,2,5,2,4,6,7]],"solution":[[true,false,false,false,false,false,false,false],[false,false,true,false,false,false,false,false],[false,false,false,false,true,false,false,false],[false,false,false,false,false,false,true,false],[false,true,false,false,false,false,false,false],[false,false,false,true,false,false,false,false],[false,false,false,false,false,true,false,false],[false,false,false,false,false,false,false,true]]},{"regions":[[7,1,1,1,6,6,0,0],[3,2,7,4,7,1,1,0],[6,1,6,2,4,6,2,1],[4,3,4,6,7,4,1,3],[4,0,1,7,3,2,4,5],[6,2,4,1,5,2,2,6],[6,7,6,7,1,1,1,5],[7,4,1,0,6,6,7,2]],"solution":[[false,false,false,false,false,false,false,true],[false,false,false,false,false,true,false,false],[false,false,false,true,false,false,false,false],[false,true,false,false,false,false,false,false],[false,false,false,false,false,false,true,false],[false,false,false,false,true,false,false,false],[false,false,true,false,false,false,false,false],[true,false,false,false,false,false,false,false]]},{"regions":[[6,0,3,3,3,2,6,4],[7,2,0,1,4,5,3,7],[3,4,7,2,2,2,2,6],[6,2,2,7,7,3,2,3],[4,5,3,4,1,3,3,6],[7,1,5,2,3,4,3,5],[2,2,3,0,6,2,6,4],[2,5,5,2,3,5,7,5]],"solution":[[false,true,false,false,false,false,false,false],[false,false,false,true,false,false,false,false],[false,false,false,false,false,true,false,false],[false,false,false,false,false,false,false,true],[true,false,false,false,false,false,false,false],[false,false,true,false,false,false,false,false],[false,false,false,false,true,false,false,false],[false,false,false,false,false,false,true,false]]},{"regions":[[0,6,3,3,2,4,0,3],[1,4,2,0,1,2,2,3],[6,3,2,6,7,2,4,1],[3,1,1,1,7,4,3,2],[7,2,0,0,2,2,0,4],[7,7,6,7,1,5,0,6],[3,3,1,6,4,2,6,3],[7,7,2,4,6,7,2,6]],"solution":[[false,false,false,false,false,false,true,false],[false,false,false,false,true,false,false,false],[false,false,true,false,false,false,false,false],[true,false,false,false,false,false,false,false],[false,false,false,false,false,false,false,true],[false,false,false,false,false,true,false,false],[false,false,false,true,false,false,false,false],[false,true,false,false,false,false,false,false]]},{"regions":[[0,5,2,0,6,2,5,0],[2,5,1,1,4,0,4,0],[6,7,6,0,6,2,0,2],[1,2,5,5,5,0,0,3],[6,4,7,7,6,4,7,7],[5,0,2,5,1,6,2,6],[6,1,0,2,5,4,6,2],[6,4,7,1,7,7,5,6]],"solution":[[true,false,false,false,false,false,false,false],[false,false,true,false,false,false,false,false],[false,false,false,false,false,true,false,false],[false,false,false,false,false,false,false,true],[false,true,false,false,false,false,false,false],[false,false,false,true,false,false,false,false],[false,false,false,false,false,false,true,false],[false,false,false,false,true,false,false,false]]}];
+let puzzleIndex=-1;
+function generate(advance=true){if(advance||puzzleIndex<0)puzzleIndex=(puzzleIndex+1)%PUZZLES.length;const p=PUZZLES[puzzleIndex];return {sol:p.solution.map(row=>row.slice()),regs:p.regions.map(row=>row.slice())};}
+function fresh(advance=false){let p=generate(advance);solution=p.sol;regions=p.regs;$('level').textContent='問題 '+(puzzleIndex+1)+' / '+PUZZLES.length;state=Array.from({length:S},()=>Array(S).fill(0));lives=3;ended=false;cleared=false;clearPending();render();$('status').textContent='各色・各行・各列に1匹ずつ。隣り合わない条件から推理しよう。'}
 function clearPending(){if(pending!==null)clearTimeout(pending);pending=null}
 function count(){let n=0;state.forEach((row,r)=>row.forEach((v,c)=>{if(v===1)n++}));return n}
-function render(){let b=$('board');b.innerHTML='';b.classList.toggle('ended',ended);for(let r=0;r<S;r++)for(let c=0;c<S;c++){let d=document.createElement('div');d.className='fc-cell';d.style.backgroundColor=colors[['R','O','Y','L','G','C','B','V'].indexOf(regions[r][c])]||'#ddd';d.dataset.r=r;d.dataset.c=c;let v=state[r][c];if(v===1||ended&&solution[r][c]){let crab=document.createElement('span');crab.className='crab';crab.textContent='🦀';d.append(crab);d.classList.add('found')}if(v===2){let x=document.createElement('span');x.className='mark';x.innerHTML='<svg class="x-svg" viewBox="0 0 24 24" aria-hidden="true"><line x1="4.5" y1="4.5" x2="19.5" y2="19.5"/><line x1="19.5" y1="4.5" x2="4.5" y2="19.5"/></svg>';d.append(x)}if(wrongCell&&wrongCell.r===r&&wrongCell.c===c)d.classList.add('wrong');d.addEventListener('pointerdown',e=>{if(ended)return;e.preventDefault();down={r,c,x:e.clientX,y:e.clientY};moved=false;dragging=false});b.append(d)}$('remaining').textContent=8-count();$('lives').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives)}
+function render(){let b=$('board');b.innerHTML='';b.classList.toggle('ended',ended);for(let r=0;r<S;r++)for(let c=0;c<S;c++){let d=document.createElement('div');d.className='fc-cell';d.style.backgroundColor=colors[regions[r][c]]||'#ddd';d.dataset.r=r;d.dataset.c=c;let v=state[r][c];if(v===1||ended&&solution[r][c]){let crab=document.createElement('span');crab.className='crab';crab.textContent='🦀';d.append(crab);d.classList.add('found')}if(v===2){let x=document.createElement('span');x.className='mark';x.innerHTML='<svg class="x-svg" viewBox="0 0 24 24" aria-hidden="true"><line x1="4.5" y1="4.5" x2="19.5" y2="19.5"/><line x1="19.5" y1="4.5" x2="4.5" y2="19.5"/></svg>';d.append(x)}if(wrongCell&&wrongCell.r===r&&wrongCell.c===c)d.classList.add('wrong');d.addEventListener('pointerdown',e=>{if(ended)return;e.preventDefault();down={r,c,x:e.clientX,y:e.clientY};moved=false;dragging=false});b.append(d)}$('remaining').textContent=8-count();$('lives').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives)}
 let wrongCell=null;
 function toggleCrab(r,c){if(ended)return;if(solution[r][c]){state[r][c]=1;wrongCell=null;if(count()===8){ended=true;cleared=true;$('resultTitle').textContent='クリア！';$('resultText').textContent='8匹すべてのカニを見つけたよ！';$('result').classList.add('open')}}else{lives--;wrongCell={r,c};if(lives<=0){ended=true;$('resultTitle').textContent='ゲームオーバー';$('resultText').textContent='隠れていたカニの場所を確認して、もう一度挑戦しよう！';$('result').classList.add('open')}}render();if(!ended)$('status').textContent=solution[r][c]?'カニ発見！🦀':'そこにはいないみたい…';}
 function toggleX(r,c){if(ended||state[r][c]===1)return;state[r][c]=state[r][c]===2?0:2;render()}
@@ -214,8 +28,8 @@ function mark(r,c,v){if(ended||state[r][c]===1)return;state[r][c]=v;render()}
 document.addEventListener('pointermove',e=>{if(!down||ended)return;let dx=e.clientX-down.x,dy=e.clientY-down.y;if(!moved&&dx*dx+dy*dy>64){moved=true;clearPending();dragging=true;dragVal=state[down.r][down.c]===2?0:2;dragged.clear();mark(down.r,down.c,dragVal)}if(dragging){let el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.fc-cell');if(el){let r=+el.dataset.r,c=+el.dataset.c,k=r+','+c;if(!dragged.has(k)){dragged.add(k);mark(r,c,dragVal)}}}});
 function finish(){if(!down)return;let p=down;down=null;if(!moved)tap(p.r,p.c);dragging=false;dragged.clear()}
 document.addEventListener('pointerup',finish);document.addEventListener('pointercancel',finish);
-$('start').onclick=()=>$('intro').classList.remove('open');$('new').onclick=fresh;$('retry').onclick=fresh;$('next').onclick=()=>{$('result').classList.remove('open');fresh()};$('menu').onclick=()=>$('help').classList.add('open');$('closeHelp').onclick=()=>$('help').classList.remove('open');
+$('start').onclick=()=>$('intro').classList.remove('open');$('new').onclick=()=>fresh(true);$('retry').onclick=()=>fresh(false);$('next').onclick=()=>{$('result').classList.remove('open');fresh(true)};$('menu').onclick=()=>$('help').classList.add('open');$('closeHelp').onclick=()=>$('help').classList.remove('open');
 document.addEventListener('click',e=>{let a=e.target.closest('nav a');if(a){let current=location.pathname.split('/').pop();if(a.getAttribute('href').split('/').pop()===current){e.preventDefault();return}}});
-fresh();$('intro').classList.add('open');
+fresh(true);$('intro').classList.add('open');
 })();
 </script><script id="manami-nav-active">(()=>{const current=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('nav a[href]').forEach(a=>{const target=new URL(a.getAttribute('href'),location.href).pathname.split('/').pop();if(target===current){a.classList.add('on');a.setAttribute('aria-current','page')}else{a.classList.remove('on');a.removeAttribute('aria-current')}})})();</script><script src="egg.js" defer></script></body></html>
