@@ -81,49 +81,96 @@ function generate(){
     }
     dfs(0);return {count,first};
   }
-  function solveByLogic(regs){
-    const placed=Array(S).fill(-1);
-    const usedCols=new Set(),usedRegions=new Set();
-    for(let round=0;round< S*3;round++){
-      const candidates=Array.from({length:S},()=>[]);
-      for(let r=0;r<S;r++){
-        if(placed[r]!==-1)continue;
-        for(let c=0;c<S;c++){
-          const id=regs[r][c];
-          if(usedCols.has(c)||usedRegions.has(id))continue;
-          let blocked=false;
-          for(let pr=0;pr<S;pr++)if(placed[pr]!==-1&&Math.abs(pr-r)<=1&&Math.abs(placed[pr]-c)<=1){blocked=true;break}
-          if(!blocked)candidates[r].push(c);
-        }
-        if(!candidates[r].length)return false;
+  function solveByLogic(regGrid){
+    const b=Array.from({length:S},()=>Array(S).fill(0));
+    let solved=0,initialLocks=0;
+    const setX=(r,c)=>{if(b[r][c]===0){b[r][c]=2;return true}return false};
+    function confirm(r,c){
+      if(b[r][c]===2)return false;
+      if(b[r][c]!==1){b[r][c]=1;solved++}
+      for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+        if(!dr&&!dc)continue;
+        const y=r+dr,x=c+dc;
+        if(y>=0&&y<S&&x>=0&&x<S){if(b[y][x]===1)return false;setX(y,x)}
       }
-      const forced=new Map();
-      const add=(r,c)=>{if(forced.has(r)&&forced.get(r)!==c)return false;forced.set(r,c);return true};
-      for(let r=0;r<S;r++)if(placed[r]===-1&&candidates[r].length===1)if(!add(r,candidates[r][0]))return false;
-      for(let c=0;c<S;c++)if(!usedCols.has(c)){
-        const opts=[];for(let r=0;r<S;r++)if(placed[r]===-1&&candidates[r].includes(c))opts.push(r);
-        if(opts.length===1&&!add(opts[0],c))return false;
-        if(!opts.length)return false;
+      for(let i=0;i<S;i++){
+        if(i!==c){if(b[r][i]===1)return false;setX(r,i)}
+        if(i!==r){if(b[i][c]===1)return false;setX(i,c)}
       }
-      for(const id of REGION_IDS)if(!usedRegions.has(id)){
-        const opts=[];for(let r=0;r<S;r++)if(placed[r]===-1)for(const c of candidates[r])if(regs[r][c]===id)opts.push([r,c]);
-        if(opts.length===1&&!add(opts[0][0],opts[0][1]))return false;
-        if(!opts.length)return false;
-      }
-      if(!forced.size)return false;
-      const batch=[...forced.entries()].map(([r,c])=>({r,c,id:regs[r][c]}));
-      for(let i=0;i<batch.length;i++)for(let j=i+1;j<batch.length;j++){
-        const a=batch[i],b=batch[j];
-        if(a.c===b.c||a.id===b.id||(Math.abs(a.r-b.r)<=1&&Math.abs(a.c-b.c)<=1))return false;
-      }
-      for(const {r,c,id} of batch){
-        if(placed[r]!==-1||usedCols.has(c)||usedRegions.has(id))return false;
-        for(let pr=0;pr<S;pr++)if(placed[pr]!==-1&&Math.abs(pr-r)<=1&&Math.abs(placed[pr]-c)<=1)return false;
-      }
-      for(const {r,c,id} of batch){placed[r]=c;usedCols.add(c);usedRegions.add(id)}
-      if(placed.every(c=>c!==-1))return true;
+      const id=regGrid[r][c];
+      for(let y=0;y<S;y++)for(let x=0;x<S;x++)if((y!==r||x!==c)&&regGrid[y][x]===id){if(b[y][x]===1)return false;setX(y,x)}
+      return true;
     }
-    return false;
+    const groups=[];
+    for(let r=0;r<S;r++)groups.push(Array.from({length:S},(_,c)=>({r,c})));
+    for(let c=0;c<S;c++)groups.push(Array.from({length:S},(_,r)=>({r,c})));
+    for(const id of REGION_IDS){
+      const cells=[];for(let r=0;r<S;r++)for(let c=0;c<S;c++)if(regGrid[r][c]===id)cells.push({r,c});
+      groups.push(cells);
+    }
+    let changed=true,first=true,guard=0;
+    while(changed&&guard++<300){
+      changed=false;
+      for(const group of groups){
+        if(group.some(p=>b[p.r][p.c]===1))continue;
+        const open=group.filter(p=>b[p.r][p.c]===0);
+        if(!open.length)return {valid:false,solved};
+        if(open.length===1){
+          if(!confirm(open[0].r,open[0].c))return {valid:false,solved};
+          if(first)initialLocks++;
+          changed=true;
+        }
+      }
+      for(const id of REGION_IDS){
+        let has=false;const candidates=[];
+        for(let r=0;r<S;r++)for(let c=0;c<S;c++)if(regGrid[r][c]===id){
+          if(b[r][c]===1)has=true;else if(b[r][c]===0)candidates.push({r,c});
+        }
+        if(!has&&candidates.length>=2){
+          if(candidates.every(p=>p.r===candidates[0].r)){
+            const row=candidates[0].r;
+            for(let c=0;c<S;c++)if(regGrid[row][c]!==id&&setX(row,c)){if(first)initialLocks++;changed=true}
+          }
+          if(candidates.every(p=>p.c===candidates[0].c)){
+            const col=candidates[0].c;
+            for(let r=0;r<S;r++)if(regGrid[r][col]!==id&&setX(r,col)){if(first)initialLocks++;changed=true}
+          }
+        }
+      }
+      for(let r=0;r<S;r++){
+        let has=false;const candidates=[];
+        for(let c=0;c<S;c++){if(b[r][c]===1)has=true;else if(b[r][c]===0)candidates.push({r,c,reg:regGrid[r][c]})}
+        if(!has&&candidates.length>=2&&candidates.every(p=>p.reg===candidates[0].reg)){
+          const id=candidates[0].reg;
+          for(let rr=0;rr<S;rr++)if(rr!==r)for(let cc=0;cc<S;cc++)if(regGrid[rr][cc]===id&&setX(rr,cc))changed=true;
+        }
+      }
+      for(let c=0;c<S;c++){
+        let has=false;const candidates=[];
+        for(let r=0;r<S;r++){if(b[r][c]===1)has=true;else if(b[r][c]===0)candidates.push({r,c,reg:regGrid[r][c]})}
+        if(!has&&candidates.length>=2&&candidates.every(p=>p.reg===candidates[0].reg)){
+          const id=candidates[0].reg;
+          for(let rr=0;rr<S;rr++)for(let cc=0;cc<S;cc++)if(cc!==c&&regGrid[rr][cc]===id&&setX(rr,cc))changed=true;
+        }
+      }
+      if(!changed){
+        for(const group of groups){
+          if(group.some(p=>b[p.r][p.c]===1))continue;
+          const open=group.filter(p=>b[p.r][p.c]===0);
+          if(open.length===2){
+            const [a,z]=open;
+            for(let r=0;r<S;r++)for(let c=0;c<S;c++){
+              if(b[r][c]!==0)continue;
+              const adjA=Math.abs(a.r-r)<=1&&Math.abs(a.c-c)<=1;
+              const adjZ=Math.abs(z.r-r)<=1&&Math.abs(z.c-c)<=1;
+              if(adjA&&adjZ&&setX(r,c))changed=true;
+            }
+          }
+        }
+      }
+      first=false;
+    }
+    return {valid:solved===S,solved,initialLocks};
   }
   function hasStarterClues(regs){
     let blocks=0;
@@ -140,7 +187,7 @@ function generate(){
     if(!regs)continue;
     if(!fallback)fallback={sol,regs};
     const check=countSolutions(regs);
-    if(check.count!==1||!solveByLogic(regs))continue;
+    const logic=solveByLogic(regs);if(check.count!==1||!logic.valid||logic.solved!==S||logic.initialLocks<2)continue;
     if(!unique)unique={sol,regs};
     if(hasStarterClues(regs))return {sol,regs};
   }
@@ -148,11 +195,11 @@ function generate(){
   // 最終保険も必ず一意解の盤面だけを採用する
   for(let attempt=0;attempt<400;attempt++){
     const {sol,coords}=makeTargets(),regs=makeRegions(coords);
-    if(regs&&countSolutions(regs).count===1&&solveByLogic(regs))return {sol,regs};
+    if(regs&&countSolutions(regs).count===1){const logic=solveByLogic(regs);if(logic.valid&&logic.solved===S)return {sol,regs};}
   }
   if(unique)return unique;
-  if(fallback)return fallback;
-  for(let attempt=0;attempt<200;attempt++){const {sol,coords}=makeTargets(),regs=makeRegions(coords);if(regs&&solveByLogic(regs))return {sol,regs};}
+  if(fallback){const logic=solveByLogic(fallback.regs);if(logic.valid&&logic.solved===S)return fallback;}
+  for(let attempt=0;attempt<200;attempt++){const {sol,coords}=makeTargets(),regs=makeRegions(coords);if(regs){const logic=solveByLogic(regs);if(logic.valid&&logic.solved===S)return {sol,regs};}}
   throw new Error('推理だけで解ける盤面を準備できませんでした。もう一度お試しください。');
 }
 function fresh(){let p;try{p=generate()}catch(e){$('status').textContent='盤面の準備に失敗しました。新しい盤面を押してね。';console.error(e);return}solution=p.sol;regions=p.regs;state=Array.from({length:S},()=>Array(S).fill(0));lives=3;ended=false;cleared=false;clearPending();render();$('status').textContent='各色・各行・各列に1匹ずつ。隣り合わない条件から推理しよう。'}
