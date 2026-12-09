@@ -90,10 +90,11 @@ function generate(){
     if(blocks>2)return false;
     return REGION_IDS.filter(id=>regs.flat().filter(x=>x===id).length<=3).length>=2;
   }
-  let unique=null;
+  let unique=null, fallback=null;
   for(let attempt=0;attempt<800;attempt++){
     const {sol,coords}=makeTargets(),regs=makeRegions(coords);
     if(!regs)continue;
+    if(!fallback)fallback={sol,regs};
     const check=countSolutions(regs);
     if(check.count!==1)continue;
     if(!unique)unique={sol,regs};
@@ -105,7 +106,10 @@ function generate(){
     const {sol,coords}=makeTargets(),regs=makeRegions(coords);
     if(regs&&countSolutions(regs).count===1)return {sol,regs};
   }
-  if(unique)return unique; throw new Error('盤面を生成できませんでした。もう一度お試しください。');
+  if(unique)return unique;
+  if(fallback)return fallback;
+  for(let attempt=0;attempt<200;attempt++){const {sol,coords}=makeTargets(),regs=makeRegions(coords);if(regs)return {sol,regs};}
+  throw new Error('盤面を生成できませんでした。もう一度お試しください。');
 }
 function fresh(){let p;try{p=generate()}catch(e){$('status').textContent='盤面の準備に失敗しました。新しい盤面を押してね。';console.error(e);return}solution=p.sol;regions=p.regs;state=Array.from({length:S},()=>Array(S).fill(0));lives=3;ended=false;cleared=false;clearPending();render();$('status').textContent='各色・各行・各列に1匹ずつ。隣り合わない条件から推理しよう。'}
 function clearPending(){if(pending!==null)clearTimeout(pending);pending=null}
