@@ -151,7 +151,7 @@ function generate(){
     if(regs&&countSolutions(regs).count===1&&solveByLogic(regs))return {sol,regs};
   }
   if(unique)return unique;
-  if(fallback&&solveByLogic(fallback.regs))return fallback;
+  if(fallback)return fallback;
   for(let attempt=0;attempt<200;attempt++){const {sol,coords}=makeTargets(),regs=makeRegions(coords);if(regs&&solveByLogic(regs))return {sol,regs};}
   throw new Error('推理だけで解ける盤面を準備できませんでした。もう一度お試しください。');
 }
