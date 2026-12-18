@@ -39,6 +39,16 @@
 .pomo-settings{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:16px;font-size:.8rem;color:#80645e}
 .pomo-settings label{display:flex;gap:6px;align-items:center}
 .pomo-settings input{accent-color:#e60012}
+.pomo-finish{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:20px;background:rgba(48,25,20,.58)}
+.pomo-finish.show{display:grid;animation:pomoFade .2s ease}
+.pomo-finish-box{width:min(100%,360px);padding:22px 20px 20px;background:#fffafa;text-align:center;border-top:4px solid #e60012}
+.pomo-finish-box img{width:104px;height:120px;object-fit:contain;object-position:center bottom}
+.pomo-finish-kicker{margin:8px 0 4px;color:#e60012;font-size:.7rem;font-weight:800;letter-spacing:.14em}
+.pomo-finish-box h2{margin:0;color:#4a241d;font-size:1.3rem}
+.pomo-finish-box p{margin:10px 0 17px;color:#80645e;font-size:.9rem;line-height:1.7}
+.pomo-finish-box button{min-height:44px;padding:10px 26px;border:0;background:#e60012;color:white;font:inherit;font-weight:800;cursor:pointer}
+@keyframes pomoFade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.pomo-finish.show{animation:none}}
 @media(min-width:600px){.pomo-panel{padding:28px}.pomo-clock{width:270px}}
 </style>
 </head>
@@ -78,6 +88,15 @@
 <p class="pomo-note">集中中は、ひとつのことだけ。休憩中は画面から目を離して深呼吸。<br>自分のペースで、ひとつずつ進めよう ☺</p>
 </main>
 </div>
+<div class="pomo-finish" id="pomo-finish" role="dialog" aria-modal="true" aria-labelledby="pomo-finish-title">
+ <div class="pomo-finish-box">
+  <img id="pomo-finish-photo" src="https://cdn.hinatazaka46.com/files/14/diary/official/member/moblog/202602/mobidq4Ua.jpg" alt="">
+  <div class="pomo-finish-kicker">MANAMIN TIME</div>
+  <h2 id="pomo-finish-title">おつかれさま！</h2>
+  <p id="pomo-finish-message">ここまで集中できたね。少しひと休みしよう ☺</p>
+  <button type="button" id="pomo-finish-close">閉じる</button>
+ </div>
+</div>
 <script>
 (()=> {
  const durations={focus:25*60,short:5*60,long:15*60};
@@ -87,6 +106,8 @@
  const time=document.getElementById("pomo-time"),phase=document.getElementById("pomo-phase"),hint=document.getElementById("pomo-hint");
  const clock=document.getElementById("pomo-clock"),start=document.getElementById("pomo-start"),count=document.getElementById("pomo-count"),dots=[...document.querySelectorAll("#pomo-dots span")];
  const autoBreak=document.getElementById("pomo-auto-break"),autoFocus=document.getElementById("pomo-auto-focus");
+ const finishLayer=document.getElementById("pomo-finish"),finishTitle=document.getElementById("pomo-finish-title"),finishMessage=document.getElementById("pomo-finish-message"),finishClose=document.getElementById("pomo-finish-close");
+ const finishLines=["ここまで集中できたね。少しひと休みしよう ☺","今日の一歩、ちゃんと積み重なってるよ。","おつかれさま！深呼吸して、肩の力を抜いてね。"];
  let mode="focus",remaining=durations.focus,deadline=0,interval=null,running=false,completed=0;
  const fmt=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
  function paint(){
@@ -101,12 +122,26 @@
  function stop(){if(interval){clearInterval(interval);interval=null;}running=false;}
  function setMode(next){stop();mode=next;remaining=durations[mode];paint();}
  function finish(){
+  const finishedMode=mode;
   stop();
-  if(mode==="focus"){completed=Math.min(4,completed+1);paint();if(autoBreak.checked)setMode(completed===4?"long":"short");}
-  else {if(completed===4)completed=0;paint();if(autoFocus.checked)setMode("focus");}
-  if(!autoBreak.checked&&mode==="focus")hint.textContent="集中タイム終了！休憩するときはモードを選んでね。";
-  if(mode!=="focus"&&!autoFocus.checked)hint.textContent="おつかれさま！準備ができたら次の集中へ。";
+  if(finishedMode==="focus"){
+   completed=Math.min(4,completed+1);
+   finishTitle.textContent=completed===4?"4セット達成！":"集中タイム終了！";
+   finishMessage.textContent=completed===4?"4セット完走、おめでとう！長めに休んで、また自分のペースでね。":finishLines[Math.floor(Math.random()*finishLines.length)];
+   if(autoBreak.checked)setMode(completed===4?"long":"short");
+   else {paint();hint.textContent="集中タイム終了！休憩するときはモードを選んでね。";}
+  }else{
+   finishTitle.textContent="休憩おしまい！";
+   finishMessage.textContent="おかえりなさい。次の25分も、ひとつずついこう ☺";
+   if(completed===4)completed=0;
+   if(autoFocus.checked)setMode("focus");else {paint();hint.textContent="準備ができたら、次の集中へ。";}
+  }
+  finishLayer.classList.add("show");
+  finishClose.focus();
  }
+ finishClose.addEventListener("click",()=>{finishLayer.classList.remove("show");start.focus();});
+ finishLayer.addEventListener("click",e=>{if(e.target===finishLayer)finishLayer.classList.remove("show");});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")finishLayer.classList.remove("show");});
  function tick(){remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));paint();if(remaining<=0)finish();}
  start.addEventListener("click",()=>{if(running){remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));stop();paint();}else{running=true;deadline=Date.now()+remaining*1000;interval=setInterval(tick,250);paint();}});
  document.getElementById("pomo-reset").addEventListener("click",()=>{stop();remaining=durations[mode];paint();});
@@ -123,7 +158,7 @@
    const items=Array.isArray(data.items)?data.items.filter(p=>p&&typeof p.url==="string"&&p.url.startsWith("https://")):[];
    if(!items.length)return;
    const chosen=items[Math.floor(Math.random()*items.length)];
-   photoEl.src=chosen.url;photoEl.alt="大野愛実";
+   photoEl.src=chosen.url;photoEl.alt="大野愛実";document.getElementById("pomo-finish-photo").src=chosen.url;
    if(chosen.title)blogTitle.textContent="今日のブログ：「"+chosen.title+"」";
   }).catch(()=>{});
  paint();
