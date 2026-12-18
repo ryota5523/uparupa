@@ -117,7 +117,7 @@
  const cheerLines=["まずは目の前の25分から。小さな一歩も、ちゃんと前進！","焦らなくて大丈夫。自分のペースでいこう ☺","ひとつ終わったら、それだけで今日はえらい！","休憩も大切な作戦。ちゃんとひと息つこう。","今日の自分にできることを、ひとつずつ。"];
  const cheer=document.getElementById("pomo-cheer-text"),blogTitle=document.getElementById("pomo-blog-title"),photoEl=document.getElementById("pomo-photo");
  cheer.textContent=cheerLines[Math.floor(Math.random()*cheerLines.length)];
- fetch("https://manami-site-worker.yellowworker.dev/api/menu-photos?t="+Date.now(),{cache:"no-store"})
+ fetch("https://manami-site-worker.yellowworker.workers.dev/api/menu-photos?t="+Date.now(),{cache:"no-store"})
   .then(r=>{if(!r.ok)throw new Error("photo list unavailable");return r.json();})
   .then(data=>{
    const items=Array.isArray(data.items)?data.items.filter(p=>p&&typeof p.url==="string"&&p.url.startsWith("https://")):[];
