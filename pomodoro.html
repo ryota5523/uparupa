@@ -8,6 +8,14 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .pomo-wrap{max-width:620px;margin:0 auto}
+.pomo-manami{display:grid;grid-template-columns:minmax(105px, .78fr) minmax(0,1.22fr);gap:15px;align-items:center;margin:0 0 18px;padding:12px 0;border-bottom:1px solid #eadbd5}
+.pomo-photo-wrap{height:150px;display:grid;place-items:center;background:#fff7f7;overflow:hidden}
+.pomo-photo-wrap img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.pomo-cheer{text-align:left;min-width:0}
+.pomo-cheer-label{font-size:.65rem;font-weight:800;letter-spacing:.14em;color:#e60012}
+.pomo-cheer p{margin:7px 0;color:#4a241d;font-size:1rem;font-weight:700;line-height:1.65}
+.pomo-cheer small{display:block;color:#80645e;font-size:.72rem;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:380px){.pomo-manami{grid-template-columns:104px minmax(0,1fr);gap:11px}.pomo-photo-wrap{height:132px}.pomo-cheer p{font-size:.9rem}}
 .pomo-intro{text-align:center;color:var(--sub);font-size:.88rem;margin:4px 0 20px}
 .pomo-panel{padding:22px 16px 20px;background:#fffafa;text-align:center}
 .pomo-modes{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
@@ -48,6 +56,10 @@
 </nav>
 <main class="pomo-wrap">
 <p class="pomo-intro">25分集中したら5分休憩。4セット後は、ちょっと長めにひと休み。</p>
+<div class="pomo-manami" aria-label="今日のまなみん">
+  <div class="pomo-photo-wrap"><img id="pomo-photo" src="https://cdn.hinatazaka46.com/files/14/diary/official/member/moblog/202602/mobidq4Ua.jpg" alt="大野愛実" loading="eager"></div>
+  <div class="pomo-cheer"><span class="pomo-cheer-label">MANAMIN'S CHEER</span><p id="pomo-cheer-text">一歩ずつ、今日も自分のペースで。</p><small id="pomo-blog-title">今日も一緒にがんばろう ☺</small></div>
+</div>
 <section class="pomo-panel" aria-label="ポモドーロタイマー">
 <div class="pomo-modes" role="group" aria-label="タイマーモード">
 <button type="button" class="active" data-mode="focus">集中</button>
@@ -101,8 +113,21 @@
  document.getElementById("pomo-skip").addEventListener("click",()=>{if(mode==="focus")setMode("short");else setMode("focus");});
  modes.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
  window.addEventListener("beforeunload",stop);
+ // Today's Manamin photo and blog-title pick from the site's saved photo collection.
+ const cheerLines=["まずは目の前の25分から。小さな一歩も、ちゃんと前進！","焦らなくて大丈夫。自分のペースでいこう ☺","ひとつ終わったら、それだけで今日はえらい！","休憩も大切な作戦。ちゃんとひと息つこう。","今日の自分にできることを、ひとつずつ。"];
+ const cheer=document.getElementById("pomo-cheer-text"),blogTitle=document.getElementById("pomo-blog-title"),photoEl=document.getElementById("pomo-photo");
+ cheer.textContent=cheerLines[Math.floor(Math.random()*cheerLines.length)];
+ fetch("https://manami-site-worker.yellowworker.dev/api/menu-photos?t="+Date.now(),{cache:"no-store"})
+  .then(r=>{if(!r.ok)throw new Error("photo list unavailable");return r.json();})
+  .then(data=>{
+   const items=Array.isArray(data.items)?data.items.filter(p=>p&&typeof p.url==="string"&&p.url.startsWith("https://")):[];
+   if(!items.length)return;
+   const chosen=items[Math.floor(Math.random()*items.length)];
+   photoEl.src=chosen.url;photoEl.alt="大野愛実";
+   if(chosen.title)blogTitle.textContent="今日のブログ：「"+chosen.title+"」";
+  }).catch(()=>{});
  paint();
-})();
+})(); 
 </script>
 <script id="manami-nav-active">(()=>{const current=location.pathname.split("/").pop()||"index.html";document.querySelectorAll("nav a[href]").forEach(a=>{const target=new URL(a.getAttribute("href"),location.href).pathname.split("/").pop();if(target===current){a.classList.add("on");a.setAttribute("aria-current","page");}else{a.classList.remove("on");a.removeAttribute("aria-current");}});})();</script>
 <script src="egg.js" defer></script>
