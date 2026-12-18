@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e60012">
+<title>ポモドーロタイマー｜大野愛実 ファンサイト</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.pomo-wrap{max-width:620px;margin:0 auto}
+.pomo-intro{text-align:center;color:var(--sub);font-size:.88rem;margin:4px 0 20px}
+.pomo-panel{padding:22px 16px 20px;background:#fffafa;text-align:center}
+.pomo-modes{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.pomo-modes button,.pomo-tools button{min-height:42px;padding:9px 14px;border:1px solid #e8ded9;background:#fff;color:#80645e;font:inherit;font-size:.82rem;cursor:pointer;transition:transform .12s,filter .12s}
+.pomo-modes button:active,.pomo-tools button:active,.pomo-main:active{transform:scale(.97);filter:brightness(.94)}
+.pomo-modes button.active{background:#e60012;border-color:#e60012;color:#fff}
+.pomo-clock{--progress:0deg;position:relative;width:min(68vw,270px);aspect-ratio:1;margin:24px auto 18px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#e60012 var(--progress),#f0e4df var(--progress))}
+.pomo-clock:before{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff}
+.pomo-clock-inner{position:relative;z-index:1;display:grid;gap:5px}
+.pomo-time{font-size:clamp(3.1rem,15vw,4.6rem);font-weight:750;line-height:1;letter-spacing:-.06em;color:#4a241d;font-variant-numeric:tabular-nums}
+.pomo-phase{font-size:.88rem;font-weight:700;color:#e60012;letter-spacing:.08em}
+.pomo-hint{font-size:.82rem;color:#80645e;min-height:1.4em}
+.pomo-main{min-width:150px;min-height:48px;padding:12px 28px;border:0;background:#e60012;color:#fff;font:inherit;font-weight:800;cursor:pointer;transition:transform .12s,filter .12s}
+.pomo-tools{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pomo-tools button{min-width:90px}
+.pomo-count{margin:18px 0 0;color:#80645e;font-size:.82rem}
+.pomo-dots{display:flex;justify-content:center;gap:8px;margin-top:9px}
+.pomo-dots span{width:9px;height:9px;border-radius:50%;background:#eadbd5}
+.pomo-dots span.done{background:#e60012}
+.pomo-note{margin:18px 0 0;text-align:center;color:#80645e;font-size:.78rem;line-height:1.7}
+.pomo-settings{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:16px;font-size:.8rem;color:#80645e}
+.pomo-settings label{display:flex;gap:6px;align-items:center}
+.pomo-settings input{accent-color:#e60012}
+@media(min-width:600px){.pomo-panel{padding:28px}.pomo-clock{width:270px}}
+</style>
+</head>
+<body>
+<div class="appbar"><a href="index.html"><img src="logo.png" alt="" class="logo"><span><b>MANAMI</b><small>大野愛実 ファンサイト（非公式）</small></span></a></div>
+<div class="wrap">
+<header><span class="badge">FOCUS TIME</span><h1>ポモドーロタイマー</h1><p class="kana">まなみんと、ひと休みしながら集中！</p></header>
+<nav>
+<a href="index.html"><i class="ms">home</i>Home</a>
+<a href="profile.html"><i class="ms">person</i>Profile</a>
+<a href="schedule.html"><i class="ms">calendar_month</i>Schedule</a>
+<a href="news.html"><i class="ms">newspaper</i>News</a>
+<a href="works.html"><i class="ms">movie</i>Works</a>
+<a href="blog.html"><i class="ms">edit_note</i>Blog</a>
+</nav>
+<main class="pomo-wrap">
+<p class="pomo-intro">25分集中したら5分休憩。4セット後は、ちょっと長めにひと休み。</p>
+<section class="pomo-panel" aria-label="ポモドーロタイマー">
+<div class="pomo-modes" role="group" aria-label="タイマーモード">
+<button type="button" class="active" data-mode="focus">集中</button>
+<button type="button" data-mode="short">短い休憩</button>
+<button type="button" data-mode="long">長い休憩</button>
+</div>
+<div class="pomo-clock" id="pomo-clock" role="timer" aria-live="off">
+<div class="pomo-clock-inner"><div class="pomo-phase" id="pomo-phase">FOCUS TIME</div><div class="pomo-time" id="pomo-time">25:00</div><div class="pomo-hint" id="pomo-hint">まずは25分、目の前のことに集中。</div></div>
+</div>
+<button type="button" class="pomo-main" id="pomo-start">スタート</button>
+<div class="pomo-tools"><button type="button" id="pomo-reset">リセット</button><button type="button" id="pomo-skip">次へ</button></div>
+<div class="pomo-count" id="pomo-count">集中セット 0 / 4</div>
+<div class="pomo-dots" id="pomo-dots" aria-label="集中セットの進み具合"><span></span><span></span><span></span><span></span></div>
+<div class="pomo-settings"><label><input type="checkbox" id="pomo-auto-break" checked> 自動で休憩へ</label><label><input type="checkbox" id="pomo-auto-focus"> 休憩後に自動で集中</label></div>
+</section>
+<p class="pomo-note">集中中は、ひとつのことだけ。休憩中は画面から目を離して深呼吸。<br>自分のペースで、ひとつずつ進めよう ☺</p>
+</main>
+</div>
+<script>
+(()=> {
+ const durations={focus:25*60,short:5*60,long:15*60};
+ const names={focus:"FOCUS TIME",short:"SHORT BREAK",long:"LONG BREAK"};
+ const hints={focus:"まずは25分、目の前のことに集中。",short:"少し歩いたり、目を休めたり。",long:"おつかれさま。ゆっくり休もう。"};
+ const modes=[...document.querySelectorAll("[data-mode]")];
+ const time=document.getElementById("pomo-time"),phase=document.getElementById("pomo-phase"),hint=document.getElementById("pomo-hint");
+ const clock=document.getElementById("pomo-clock"),start=document.getElementById("pomo-start"),count=document.getElementById("pomo-count"),dots=[...document.querySelectorAll("#pomo-dots span")];
+ const autoBreak=document.getElementById("pomo-auto-break"),autoFocus=document.getElementById("pomo-auto-focus");
+ let mode="focus",remaining=durations.focus,deadline=0,interval=null,running=false,completed=0;
+ const fmt=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+ function paint(){
+  time.textContent=fmt(remaining);phase.textContent=names[mode];hint.textContent=hints[mode];
+  clock.style.setProperty("--progress",((durations[mode]-remaining)/durations[mode]*360)+"deg");
+  modes.forEach(b=>{const active=b.dataset.mode===mode;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
+  count.textContent="集中セット "+completed+" / 4";
+  dots.forEach((d,i)=>d.classList.toggle("done",i<completed));
+  start.textContent=running?"一時停止":"スタート";
+  document.title=fmt(remaining)+" "+(mode==="focus"?"集中":"休憩")+"｜ポモドーロタイマー";
+ }
+ function stop(){if(interval){clearInterval(interval);interval=null;}running=false;}
+ function setMode(next){stop();mode=next;remaining=durations[mode];paint();}
+ function finish(){
+  stop();
+  if(mode==="focus"){completed=Math.min(4,completed+1);paint();if(autoBreak.checked)setMode(completed===4?"long":"short");}
+  else {if(completed===4)completed=0;paint();if(autoFocus.checked)setMode("focus");}
+  if(!autoBreak.checked&&mode==="focus")hint.textContent="集中タイム終了！休憩するときはモードを選んでね。";
+  if(mode!=="focus"&&!autoFocus.checked)hint.textContent="おつかれさま！準備ができたら次の集中へ。";
+ }
+ function tick(){remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));paint();if(remaining<=0)finish();}
+ start.addEventListener("click",()=>{if(running){remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));stop();paint();}else{running=true;deadline=Date.now()+remaining*1000;interval=setInterval(tick,250);paint();}});
+ document.getElementById("pomo-reset").addEventListener("click",()=>{stop();remaining=durations[mode];paint();});
+ document.getElementById("pomo-skip").addEventListener("click",()=>{if(mode==="focus")setMode("short");else setMode("focus");});
+ modes.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+ window.addEventListener("beforeunload",stop);
+ paint();
+})();
+</script>
+<script id="manami-nav-active">(()=>{const current=location.pathname.split("/").pop()||"index.html";document.querySelectorAll("nav a[href]").forEach(a=>{const target=new URL(a.getAttribute("href"),location.href).pathname.split("/").pop();if(target===current){a.classList.add("on");a.setAttribute("aria-current","page");}else{a.classList.remove("on");a.removeAttribute("aria-current");}});})();</script>
+<script src="egg.js" defer></script>
+</body></html>
